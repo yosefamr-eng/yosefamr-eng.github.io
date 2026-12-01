@@ -1,0 +1,1044 @@
+(function () {
+  "use strict";
+
+  var CATALOG = Array.isArray(window.SYSTEMS_CATALOG) ? window.SYSTEMS_CATALOG : [];
+
+  var FX = {
+    USD: { rate: 1, sym: "$", after: false },
+    AED: { rate: 3.67, sym: " AED", after: true },
+    GBP: { rate: 0.79, sym: "£", after: false },
+    SAR: { rate: 3.75, sym: " SAR", after: true }
+  };
+
+  var I18N = {
+    en: {
+      ribbon: "🔥 Founding Case-Study Offer: Test any workflow on sample data in 48 hours — Pay ONLY after live verification (20% Off, 3 slots open)",
+      ribbonBtn: "Claim Pilot Slot →",
+      cmdk: "Quick Find",
+      bookNav: "🚀 Book 48h Pilot",
+      eyebrow: "Fault-Tolerant B2B Automation Engineering • UK • EU • UAE • KSA",
+      heroTitle: '37 Turnkey <span class="grad-text">AI & Make.com Systems</span> Deployed on Your Stack in 48 Hours',
+      heroSub: "Stop gambling on fragile Zaps or 6-week custom agency scopes. Every workflow below is pre-engineered with idempotent Data Store deduplication, BasicResume API fallbacks, and live audit ledgers—testable right inside your browser.",
+      ctaBrowse: "Explore All 37 Workflows ↓",
+      ctaPilot: "🟢 Claim 20% Case-Study Pilot",
+      ctaPartner: "🤝 20% Agency Partner Calculator",
+      kpi1: "Validated Make.com & n8n Systems",
+      kpi2: "B2B Verticals Covered",
+      kpi3: "Sandbox Proof Before You Pay",
+      kpi4: "Silent Data Loss (BasicResume Guard)",
+      calcTitle: "Calculate Your Exact ROI — Or Your 20% Agency Partner Earnings",
+      calcSub: "Transparent fixed setup pricing with zero upfront risk for end-clients and instant 20% revenue share for agencies.",
+      pilotTag: "End-Client Track • 20% Off Founding Case-Study",
+      pilotHeading: "📈 Live B2B Time & Cost Savings Calculator",
+      pilotDesc: "Slide your monthly volume to see how fast a single workflow pays back its 20%-discounted pilot setup.",
+      roiL1: "Monthly Transactions / Leads / Invoices",
+      roiL2: "Manual Minutes Saved per Item",
+      roiL3: "Team Hourly Cost",
+      roiOutHrs: "Saved / Month",
+      roiOutMo: "Monthly Value",
+      roiOutDays: "Payback Speed",
+      btnPilotDrawer: "🚀 Request 48-Hour Risk-Free Pilot",
+      partnerTag: "For HubSpot, Xero, Shopify & Marketing Agencies",
+      partnerHeading: "🤝 20% Agency Partner & White-Label Margin",
+      partnerDesc: "Refer clients for an instant 20% cash payout—or buy at 20% wholesale discount and resell under your own agency brand.",
+      agL1: "Client Deployments per Quarter",
+      agL2: "Average System Value",
+      agL3: "White-Label Agency Markup (Optional)",
+      agOutRef: "20% Direct Referral",
+      agOutWl: "White-Label Profit",
+      agOutSla: "Turnkey Delivery",
+      btnPartnerDrawer: "🤝 Lock In 20% Agency Partner Rate",
+      tlTitle: "How Your 48-Hour Zero-Risk Pilot Works",
+      tlSub: "You keep 100% ownership of your Make.com / n8n workspace and API keys—and settle only after seeing real results.",
+      catTitle: "Interactive 37-System Architecture & Live Simulation Catalog",
+      catSub: "Click any system to inspect its visual node pipeline, run a live test payload simulation, or export a 1-page PDF scope.",
+      searchPh: "Search 37 systems, Xero, HubSpot, HS-Code...",
+      allCat: "All Systems",
+      allTools: "All Tools",
+      pilotNote: "20% Off Case-Study Pilot",
+      partnerPayout: "20% Partner Fee:",
+      inspectBtn: "⚡ Inspect & Simulate",
+      addBundle: "+ Bundle",
+      inBundle: "✓ Bundled",
+      compTitle: "Why Fragile Freelancer Zaps Break — vs. Fault-Tolerant Engineering",
+      compSub: "Built with production software engineering standards so a single API hiccup never freezes your billing or sales desk.",
+      faqTitle: "Frequently Asked Questions (Clients & Agency Partners)",
+      timeline: [
+        { hr: "Hour 0 – 6", t: "1. Sample Payload & Stack Check", d: "Share 3–5 anonymized sample rows/invoices and connect a sandbox webhook—zero production disruption." },
+        { hr: "Hour 6 – 24", t: "2. Blueprint Customization", d: "I configure the pre-built Make.com / n8n modules, Data Store dedup keys, and BasicResume error shields." },
+        { hr: "Hour 24 – 36", t: "3. Live Proof Walkthrough", d: "Watch your actual sample cases route cleanly into your CRM, Xero/Sheets ledger, and Slack channels." },
+        { hr: "Hour 36 – 48", t: "4. Production Go-Live & Handover", d: "You settle the 20%-discounted Case-Study invoice only once verified live—backed by 14-day hypercare." }
+      ],
+      compRows: [
+        ["Engineering Layer", "Typical Freelancer Zap / Script", "Yosef Amr Fault-Tolerant Architecture"],
+        ["Duplicate Webhook Retries", "❌ Creates duplicate invoices & double emails", "✅ Idempotent Data Store key check blocks duplicates"],
+        ["OpenAI / External API Timeout (502)", "❌ Entire scenario crashes & drops customer data", "✅ BasicResume + ifempty() fallback keeps pipeline alive"],
+        ["Audit & CFO Traceability", "❌ Black-box execution logs that expire", "✅ Store-First timestamped Google Sheets / ERP ledger"],
+        ["Turnaround & Pricing Risk", "❌ Weeks of hourly billing & scope creep", "✅ Fixed 48h turnkey setup — pay after live proof"]
+      ],
+      faqs: [
+        { q: "Do I pay anything upfront for the 48-Hour Case-Study Pilot?", a: "Zero upfront payment for approved B2B companies. We run the workflow against 3–5 anonymized sample records first; you settle the 20%-discounted setup fee only once you verify it working." },
+        { q: "Where does the automation run, and who owns the credentials?", a: "100% inside YOUR own Make.com or n8n account. Your API keys, Xero/HubSpot tokens, and customer data never leave your infrastructure, and you keep full ownership forever." },
+        { q: "How does the 20% Agency Partner / White-Label track work?", a: "Two flexible options: (1) Introduce a client and receive a 20% cash commission on settlement, or (2) Get a flat 20% wholesale partner discount and bill your client directly under your agency's brand while I deliver behind the scenes under NDA." },
+        { q: "Why aren't raw .blueprint.json files downloadable publicly?", a: "To protect proprietary prompt engineering and client IP. You can test the live node simulation right here in the browser, and full native .blueprint.json files + CSV templates are handed over into your workspace upon deployment." },
+        { q: "Can you customize any of the 37 workflows to our exact ERP or CRM?", a: "Yes—every blueprint is modular. Whether you use Xero, QuickBooks, Zoho, Odoo, HubSpot, Pipedrive, Salesforce, Shopify, or custom REST webhooks, the trigger and ledger nodes swap cleanly within the 48h sprint." }
+      ]
+    },
+    ar: {
+      ribbon: "🔥 عرض أول 3 شركات (Case-Study Pilot): جرّب أي سيستم على بياناتك خلال 48 ساعة — وادفع فقط بعد التأكد من تشغيله فعلياً (خصم 20%)",
+      ribbonBtn: "احجز تجربة الـ 48 ساعة ←",
+      cmdk: "بحث سريع",
+      bookNav: "🚀 احجز تجربة 48 ساعة",
+      eyebrow: "هندسة أنظمة أوتوميشن للشركات بدون أخطاء • الإمارات • السعودية • بريطانيا • أوروبا",
+      heroTitle: '37 سيستم أوتوميشن <span class="grad-text">بالـ AI و Make.com</span> جاهزين للتشغيل في شركتك خلال 48 ساعة',
+      heroSub: "بدل الانتظار شهور أو الاعتماد على سيناريوهات بدائية بتقع عند أول عطل، كل الأنظمة هنا مبنية مسبقاً بحماية منع التكرار (Data Store) ودرع BasicResume وسجلات مراجعة لحظية — وتقدر تحاكي تشغيلها دلوقتي قدام عينك.",
+      ctaBrowse: "استكشف الـ 37 سيستم بالكامل ↓",
+      ctaPilot: "🟢 احصل على خصم 20% + تجربة قبل الدفع",
+      ctaPartner: "🤝 حاسبة عمولة الـ 20% للوكالات",
+      kpi1: "سيستم Make.com و n8n مفحوص وجاهز",
+      kpi2: "قطاع أعمال مغطى بالكامل",
+      kpi3: "تجربة عملية قبل سداد أي مبلغ",
+      kpi4: "نسبة ضياع البيانات (حماية BasicResume)",
+      calcTitle: "احسب التوفير الشهري لشركتك — أو أرباح وكالتك بنظام الـ 20%",
+      calcSub: "تسعير ثابت وواضح بدون أي مخاطرة مسبقة للشركات، وعمولة فورية 20% أو White-Label للوكالات.",
+      pilotTag: "مسار الشركات المباشر • خصم 20% مقابل تقييم Case-Study",
+      pilotHeading: "📈 حاسبة توفير الساعات والتكلفة الشهرية",
+      pilotDesc: "حرّك المؤشر حسب حجم العمليات الشهرية لتعرف خلال كام يوم يسترد السيستم تكلفته بالكامل.",
+      roiL1: "عدد العمليات / الفواتير / العملاء شهرياً",
+      roiL2: "الدقائق اليدوية الموفرة لكل عملية",
+      roiL3: "تكلفة ساعة العمل للفريق",
+      roiOutHrs: "ساعات موفرة / شهر",
+      roiOutMo: "قيمة التوفير الشهري",
+      roiOutDays: "فترة استرداد التكلفة",
+      btnPilotDrawer: "🚀 اطلب تجربة الـ 48 ساعة بدون مقدم",
+      partnerTag: "لوكالات التسويق و HubSpot و Xero و Shopify",
+      partnerHeading: "🤝 حاسبة أرباح شراكة الوكالات (20% عمولة أو White-Label)",
+      partnerDesc: "رشّح عملاءك واستلم 20% عمولة فورية، أو احصل على خصم شريك 20% وبِع الأنظمة باسم وكالتك مع تنفيذ كامل خلال 48 ساعة.",
+      agL1: "عدد المشاريع المنفذة كل ربع سنة",
+      agL2: "متوسط قيمة السيستم الواحد",
+      agL3: "هامش ربح الوكالة الإضافي (White-Label)",
+      agOutRef: "عمولة إحالة مباشرة 20%",
+      agOutWl: "صافي ربح White-Label",
+      agOutSla: "سرعة التسليم",
+      btnPartnerDrawer: "🤝 انضم لبرنامج شركاء الـ 20%",
+      tlTitle: "إزاي بتمشي تجربة الـ 48 ساعة بدون أي مخاطرة؟",
+      tlSub: "السيستم بيتبني بالكامل داخل حسابك الخاص وتحت ملكيتك 100% — ومبتدفعش غير بعد ما تشوفه شغال فعلياً.",
+      catTitle: "كتالوج الـ 37 سيستم التفاعلي ومحاكي التشغيل الحي",
+      catSub: "اضغط على أي سيستم لمشاهدة مخطط الـ Nodes، تشغيل محاكاة حية للبيانات، أو استخراج عرض فني ومالي PDF في ثانية.",
+      searchPh: "ابحث في الـ 37 سيستم، Xero، العقارات، الجمارك، المطاعم...",
+      allCat: "كل الأنظمة",
+      allTools: "كل الأدوات",
+      pilotNote: "سعر تجربة الـ Case-Study (-20%)",
+      partnerPayout: "عمولة الشريك 20%:",
+      inspectBtn: "⚡ فحص وتشغيل المحاكاة",
+      addBundle: "+ ضم للباقة",
+      inBundle: "✓ مضاف للباقة",
+      compTitle: "ليه السيناريوهات العادية بتقع — مقابل الهندسة المحمية ضد الأعطال؟",
+      compSub: "كل سيستم مبني بمعايير هندسة البرمجيات عشان أي بطء في API خارجي ميوقفش حساباتك أو مبيعاتك أبداً.",
+      faqTitle: "الأسئلة الشائعة للشركات والوكالات الشريكة",
+      timeline: [
+        { hr: "ساعة 0 – 6", t: "1. استلام عينة تجريبية بسيطة", d: "تبعت 3–5 أمثلة بيانات تجريبية بدون أي تأثير على أنظمتك الحالية." },
+        { hr: "ساعة 6 – 24", t: "2. تهيئة السيستم وقواعد الحماية", d: "ربط الموديولات وتفعيل منع التكرار Data Store وحماية BasicResume." },
+        { hr: "ساعة 24 – 36", t: "3. عرض حي بالبيانات الحقيقية", d: "تشوف البيانات بتتحلل وتترحل للشيت والـ CRM و Slack قدام عينك." },
+        { hr: "ساعة 36 – 48", t: "4. التسليم النهائي وضمان 14 يوم", d: "سداد قيمة التأسيس المخفضة 20% فقط بعد استلام السيستم شغال بالكامل." }
+      ],
+      compRows: [
+        ["معيار المقارنة", "سيناريوهات الفريلانسرز التقليدية", "هندسة الأنظمة المحمية (Yosef Amr)"],
+        ["تكرار إرسال الـ Webhook", "❌ تكرار الفواتير وإرسال الإيميل مرتين للعميل", "✅ فحص Data Store يمنع أي تكرار نهائياً"],
+        ["توقف مؤقت في OpenAI أو API خارجي", "❌ انهيار السيناريو بالكامل وضياع بيانات العميل", "✅ مسار BasicResume الاحتياطي يكمل العملية بأمان"],
+        ["سجل المراجعة للمدير المالي CFO", "❌ بدون سجل واضح بعد انتهاء صلاحية اللوج", "✅ تسجيل Store-First فوري بكل التوقيتات والقيم"],
+        ["المخاطرة والوقت", "❌ أسابيع انتظار وتكلفة مفتوحة بالساعة", "✅ تسليم خلال 48 ساعة والدفع بعد التجربة الحية"]
+      ],
+      faqs: [
+        { q: "هل بدفع أي مقدم قبل تجربة الـ 48 ساعة؟", a: "لا يوجد أي دفعة مقدمة للشركات الجادة؛ بنجرب السيستم على عينة بيانات تجريبية أولاً، وبتدفع السعر المخفض 20% فقط بعد التأكد من نجاحه." },
+        { q: "فين بيشتغل السيستم ومين بيملك الحسابات والبيانات؟", a: "السيستم بيشتغل 100% داخل حساب شركتك على Make.com أو n8n، وكل مفاتيح الـ API والبيانات تحت ملكيتك الكاملة." },
+        { q: "إزاي بيشتغل نظام الـ 20% للوكالات؟", a: "تقدر تختار إما عمولة إحالة كاش 20% فور إتمام الصفقة، أو خصم شريك 20% وتبيع السيستم باسم وكالتك لعميلك بالسعر اللي تحدده وإحنا ننفذ بالكامل في الخلفية." },
+        { q: "هل ينفع تعديل أي سيستم من الـ 37 ليناسب برنامج المحاسبة أو الـ CRM عندنا؟", a: "أكيد — كل الأنظمة معيارية ونقدر نربطها بـ Xero أو QuickBooks أو Odoo أو Zoho أو HubSpot أو Pipedrive أو Shopify خلال نفس الـ 48 ساعة." }
+      ]
+    }
+  };
+
+  var state = {
+    lang: localStorage.getItem("ya_lang") || "en",
+    theme: localStorage.getItem("ya_theme") || "dark",
+    currency: localStorage.getItem("ya_curr") || "USD",
+    cat: "all",
+    tool: "all",
+    query: "",
+    sort: "featured",
+    bundle: [],
+    matcherTools: ["Xero", "Slack"],
+    activeSysId: null,
+    activeModalTab: "graph",
+    simOutage: false,
+    activeContactSubj: "",
+    simTimer: null
+  };
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fmtMoney(usd) {
+    var cfg = FX[state.currency] || FX.USD;
+    var val = Math.round(Number(usd || 0) * cfg.rate);
+    var numStr = val.toLocaleString("en-US");
+    return cfg.after ? numStr + cfg.sym : cfg.sym + numStr;
+  }
+
+  function t(key) {
+    var pack = I18N[state.lang] || I18N.en;
+    return pack[key] !== undefined ? pack[key] : I18N.en[key];
+  }
+
+  function showToast(msg) {
+    var box = document.getElementById("toast-box");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.add("show");
+    clearTimeout(box._tid);
+    box._tid = setTimeout(function () { box.classList.remove("show"); }, 2800);
+  }
+
+  function setTxt(id, val, isHtml) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (isHtml) el.innerHTML = val;
+    else el.textContent = val;
+  }
+
+  function applyThemeAndLang() {
+    var root = document.documentElement;
+    root.setAttribute("data-theme", state.theme);
+    root.setAttribute("lang", state.lang);
+    root.setAttribute("dir", state.lang === "ar" ? "rtl" : "ltr");
+
+    setTxt("theme-btn", state.theme === "dark" ? "☀️ Light" : "🌙 Dark");
+    setTxt("lang-btn", state.lang === "en" ? "🌐 عربي" : "🌐 English");
+
+    setTxt("ribbon-text", t("ribbon"));
+    setTxt("ribbon-cta-btn", t("ribbonBtn"));
+    setTxt("lbl-cmdk", t("cmdk"));
+    setTxt("nav-book-btn", t("bookNav"));
+    setTxt("hero-eyebrow", t("eyebrow"));
+    setTxt("hero-title", t("heroTitle"), true);
+    setTxt("hero-sub", t("heroSub"));
+    setTxt("cta-browse", t("ctaBrowse"));
+    setTxt("cta-pilot", t("ctaPilot"));
+    setTxt("cta-partner", t("ctaPartner"));
+    setTxt("kpi-1", t("kpi1"));
+    setTxt("kpi-2", t("kpi2"));
+    setTxt("kpi-3", t("kpi3"));
+    setTxt("kpi-4", t("kpi4"));
+    setTxt("calc-sec-title", t("calcTitle"));
+    setTxt("calc-sec-sub", t("calcSub"));
+    setTxt("pilot-tag", t("pilotTag"));
+    setTxt("pilot-heading", t("pilotHeading"));
+    setTxt("pilot-desc", t("pilotDesc"));
+    setTxt("roi-lbl-1", t("roiL1"));
+    setTxt("roi-lbl-2", t("roiL2"));
+    setTxt("roi-lbl-3", t("roiL3"));
+    setTxt("roi-out-hrs-lbl", t("roiOutHrs"));
+    setTxt("roi-out-mo-lbl", t("roiOutMo"));
+    setTxt("roi-out-days-lbl", t("roiOutDays"));
+    setTxt("btn-open-pilot-drawer", t("btnPilotDrawer"));
+    setTxt("partner-tag", t("partnerTag"));
+    setTxt("partner-heading", t("partnerHeading"));
+    setTxt("partner-desc", t("partnerDesc"));
+    setTxt("ag-lbl-1", t("agL1"));
+    setTxt("ag-lbl-2", t("agL2"));
+    setTxt("ag-lbl-3", t("agL3"));
+    setTxt("ag-out-ref-lbl", t("agOutRef"));
+    setTxt("ag-out-wl-lbl", t("agOutWl"));
+    setTxt("ag-out-sla-lbl", t("agOutSla"));
+    setTxt("btn-open-partner-drawer", t("btnPartnerDrawer"));
+    setTxt("tl-title", t("tlTitle"));
+    setTxt("tl-sub", t("tlSub"));
+    setTxt("matcher-tag", state.lang === "ar" ? "🎯 مرشّح الأنظمة الذكي في 15 ثانية" : "🎯 15-Second Stack Matcher");
+    setTxt("matcher-title", state.lang === "ar" ? "اختر البرامج الموجودة في شركتك حالياً ← واعرف أفضل 3 أنظمة ليك فوراً" : "Select Your Current Tools → Get Your Top 3 Recommended Automations");
+    setTxt("matcher-sub", state.lang === "ar" ? "اضغط على أداة أو أكتر من الأدوات اللي فريقك بيستخدمها عشان يظهرلك أعلى 3 أنظمة توفيراً للوقت." : "Click 1 or more apps your team already uses to generate an instant tailored roadmap.");
+    setTxt("matcher-bundle-btn", state.lang === "ar" ? "📦 ضم الـ 3 أنظمة بخصم إضافي 10%" : "📦 Bundle Top 3 (-10% Extra)");
+    setTxt("cat-sec-title", t("catTitle"));
+    setTxt("cat-sec-sub", t("catSub"));
+    setTxt("comp-title", t("compTitle"));
+    setTxt("comp-sub", t("compSub"));
+    setTxt("faq-title", t("faqTitle"));
+
+    var sInput = document.getElementById("search-input");
+    if (sInput) sInput.placeholder = t("searchPh");
+
+    renderTimeline();
+    renderMatcher();
+    renderComparison();
+    renderFaq();
+    updateCalculators();
+    renderFilters();
+    renderGrid();
+    renderBundleBar();
+    if (state.activeSysId) renderSysModal(state.activeSysId);
+  }
+
+  function renderMatcher() {
+    var pillsWrap = document.getElementById("matcher-pills");
+    var outWrap = document.getElementById("matcher-output");
+    var bBtn = document.getElementById("matcher-bundle-btn");
+    if (!pillsWrap || !outWrap) return;
+
+    var allStack = ["Xero", "QuickBooks", "Stripe", "HubSpot", "Shopify", "Slack", "Google Sheets", "OpenAI", "n8n"];
+    pillsWrap.innerHTML = allStack.map(function (app) {
+      var active = state.matcherTools.indexOf(app) !== -1;
+      return '<button type="button" class="tool-chip' + (active ? " active" : "") + '" data-match-tool="' + esc(app) + '">' + (active ? "✓ " : "+ ") + esc(app) + "</button>";
+    }).join("");
+
+    if (!state.matcherTools.length) {
+      if (bBtn) bBtn.style.display = "none";
+      outWrap.innerHTML = '<div style="font-size:0.85rem;color:var(--muted);">' +
+        esc(state.lang === "ar" ? "اختر أداة واحدة على الأقل بالأعلى لعرض أفضل 3 أنظمة مرشحة." : "Select at least 1 tool above to see your top 3 matched workflows.") + "</div>";
+      return;
+    }
+
+    var scored = CATALOG.map(function (sys) {
+      var overlap = 0;
+      (sys.tools || []).forEach(function (tl) {
+        if (state.matcherTools.indexOf(tl) !== -1) overlap += 2;
+      });
+      var txt = (sys.name_en + " " + sys.summary_en).toLowerCase();
+      state.matcherTools.forEach(function (tl) {
+        if (txt.indexOf(tl.toLowerCase()) !== -1) overlap += 1;
+      });
+      return { sys: sys, score: overlap * 100 + sys.hrs_saved_mo };
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+
+    var topIds = scored.map(function (x) { return x.sys.id; });
+    if (bBtn) {
+      bBtn.style.display = "inline-flex";
+      bBtn.setAttribute("data-top3", topIds.join(","));
+    }
+
+    outWrap.innerHTML = scored.map(function (entry, i) {
+      var s = entry.sys;
+      var nm = state.lang === "ar" ? s.name_ar : s.name_en;
+      return '<div class="step-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
+        "<div>" +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+            '<span class="id-pill mono">#' + (i + 1) + " • " + esc(s.id) + "</span>" +
+            '<span class="hrs-pill">⏱ ' + s.hrs_saved_mo + "h/mo</span>" +
+          "</div>" +
+          '<strong style="font-size:0.94rem;display:block;margin-bottom:4px;">' + esc(nm) + "</strong>" +
+        "</div>" +
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<span style="font-weight:800;color:var(--emerald);">' + esc(fmtMoney(s.pilot_usd)) + "</span>" +
+          '<button type="button" class="btn btn-ghost btn-sm" data-open-sys="' + esc(s.id) + '">' + esc(t("inspectBtn")) + "</button>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  function renderTimeline() {
+    var wrap = document.getElementById("timeline-container");
+    if (!wrap) return;
+    var steps = t("timeline") || [];
+    wrap.innerHTML = steps.map(function (s) {
+      return '<div class="step-card"><div class="step-hour">' + esc(s.hr) + '</div><h4>' + esc(s.t) + '</h4><p>' + esc(s.d) + '</p></div>';
+    }).join("");
+  }
+
+  function renderComparison() {
+    var wrap = document.getElementById("comp-container");
+    if (!wrap) return;
+    var rows = t("compRows") || [];
+    if (!rows.length) return;
+    var head = "<tr>" + rows[0].map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr>";
+    var body = rows.slice(1).map(function (r) {
+      return "<tr><td><strong>" + esc(r[0]) + "</strong></td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
+    }).join("");
+    wrap.innerHTML = '<table class="comp-table"><thead>' + head + "</thead><tbody>" + body + "</tbody></table>";
+  }
+
+  function renderFaq() {
+    var wrap = document.getElementById("faq-container");
+    if (!wrap) return;
+    var faqs = t("faqs") || [];
+    wrap.innerHTML = faqs.map(function (f, i) {
+      return '<div class="faq-item' + (i === 0 ? " open" : "") + '" data-faq-idx="' + i + '">' +
+        '<button type="button" class="faq-q"><span>' + esc(f.q) + '</span><span>▾</span></button>' +
+        '<div class="faq-a">' + esc(f.a) + "</div></div>";
+    }).join("");
+  }
+
+  function updateCalculators() {
+    var volEl = document.getElementById("roi-vol");
+    var minEl = document.getElementById("roi-mins");
+    var rateEl = document.getElementById("roi-rate");
+    if (volEl && minEl && rateEl) {
+      var vol = Number(volEl.value);
+      var mins = Number(minEl.value);
+      var hrRate = Number(rateEl.value);
+      var hrs = Math.round((vol * mins) / 60);
+      var monthlyUsd = Math.round((vol * mins / 60) * hrRate);
+      var avgPilotUsd = 1200;
+      var paybackDays = Math.max(3, Math.round((avgPilotUsd / Math.max(monthlyUsd, 1)) * 30));
+
+      setTxt("roi-val-1", vol.toLocaleString("en-US"));
+      setTxt("roi-val-2", mins + " min");
+      setTxt("roi-val-3", fmtMoney(hrRate) + "/hr");
+      setTxt("roi-out-hrs", hrs + " hrs");
+      setTxt("roi-out-mo", fmtMoney(monthlyUsd));
+      setTxt("roi-out-days", paybackDays + (state.lang === "ar" ? " يوم" : " days"));
+    }
+
+    var dEl = document.getElementById("ag-deals");
+    var tEl = document.getElementById("ag-ticket");
+    var mEl = document.getElementById("ag-markup");
+    if (dEl && tEl && mEl) {
+      var deals = Number(dEl.value);
+      var ticket = Number(tEl.value);
+      var markup = Number(mEl.value);
+      var directRefUsd = Math.round(deals * ticket * 0.2);
+      var wlProfitUsd = Math.round(deals * (ticket * (0.2 + markup / 100)));
+
+      setTxt("ag-val-1", deals + (state.lang === "ar" ? " مشاريع" : " deals"));
+      setTxt("ag-val-2", fmtMoney(ticket));
+      setTxt("ag-val-3", "+" + markup + "%");
+      setTxt("ag-out-ref", fmtMoney(directRefUsd));
+      setTxt("ag-out-wl", fmtMoney(wlProfitUsd));
+    }
+  }
+
+  function renderFilters() {
+    var catWrap = document.getElementById("cat-tabs");
+    var toolWrap = document.getElementById("tool-chips");
+    if (!catWrap || !toolWrap) return;
+
+    var catMap = {};
+    CATALOG.forEach(function (s) {
+      if (!catMap[s.cat_key]) {
+        catMap[s.cat_key] = { key: s.cat_key, en: s.cat_en, ar: s.cat_ar, count: 0 };
+      }
+      catMap[s.cat_key].count++;
+    });
+
+    var cats = [{ key: "all", label: t("allCat") + " (" + CATALOG.length + ")" }];
+    Object.keys(catMap).forEach(function (k) {
+      var c = catMap[k];
+      cats.push({ key: k, label: (state.lang === "ar" ? c.ar : c.en) + " (" + c.count + ")" });
+    });
+
+    catWrap.innerHTML = cats.map(function (c) {
+      return '<button type="button" class="filter-tab' + (state.cat === c.key ? " active" : "") + '" data-cat="' + esc(c.key) + '">' + esc(c.label) + "</button>";
+    }).join("");
+
+    var topTools = ["Make.com", "n8n", "OpenAI", "Xero", "Stripe", "HubSpot", "Shopify", "Slack", "Google Sheets"];
+    var tHtml = '<button type="button" class="tool-chip' + (state.tool === "all" ? " active" : "") + '" data-tool="all">' + esc(t("allTools")) + "</button>";
+    topTools.forEach(function (tl) {
+      tHtml += '<button type="button" class="tool-chip' + (state.tool === tl ? " active" : "") + '" data-tool="' + esc(tl) + '">' + esc(tl) + "</button>";
+    });
+    toolWrap.innerHTML = tHtml;
+  }
+
+  function getFilteredCatalog() {
+    var q = state.query.trim().toLowerCase();
+    var list = CATALOG.filter(function (item) {
+      var okCat = state.cat === "all" || item.cat_key === state.cat;
+      var okTool = state.tool === "all" || (item.tools || []).indexOf(state.tool) !== -1;
+      if (!okCat || !okTool) return false;
+      if (!q) return true;
+      var hay = [
+        item.id, item.name_en, item.name_ar, item.industry_en, item.industry_ar,
+        item.summary_en, item.summary_ar, (item.tools || []).join(" ")
+      ].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    list.sort(function (a, b) {
+      if (state.sort === "price-asc") return a.pilot_usd - b.pilot_usd;
+      if (state.sort === "comm-desc") return b.agency_comm_usd - a.agency_comm_usd;
+      if (state.sort === "hrs-desc") return b.hrs_saved_mo - a.hrs_saved_mo;
+      if (a.featured !== b.featured) return a.featured ? -1 : 1;
+      return 0;
+    });
+    return list;
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById("systems-grid");
+    var counter = document.getElementById("results-counter");
+    if (!grid) return;
+    var filtered = getFilteredCatalog();
+    if (counter) {
+      counter.textContent = state.lang === "ar"
+        ? "عرض " + filtered.length + " من " + CATALOG.length + " سيستم"
+        : "Showing " + filtered.length + " of " + CATALOG.length + " workflows";
+    }
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="glass-panel" style="grid-column:1/-1;text-align:center;">' +
+        '<p style="margin-bottom:12px;">' + (state.lang === "ar" ? "لا توجد أنظمة مطابقة للبحث الحالي." : "No workflows match the current filter.") + '</p>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn">' + (state.lang === "ar" ? "إعادة ضبط الفلاتر" : "Reset Filters") + "</button></div>";
+      return;
+    }
+
+    grid.innerHTML = filtered.map(function (item) {
+      var title = state.lang === "ar" ? item.name_ar : item.name_en;
+      var ind = state.lang === "ar" ? item.industry_ar : item.industry_en;
+      var desc = state.lang === "ar" ? item.summary_ar : item.summary_en;
+      var bundled = state.bundle.indexOf(item.id) !== -1;
+      var toolsHtml = (item.tools || []).map(function (tl) {
+        return '<span class="mini-tool">' + esc(tl) + "</span>";
+      }).join("");
+
+      return '<article class="sys-card' + (bundled ? " in-bundle" : "") + '" data-sys-card="' + esc(item.id) + '">' +
+        "<div>" +
+          '<div class="card-meta">' +
+            '<span class="id-pill mono">' + esc(item.id) + "</span>" +
+            '<span class="hrs-pill">⏱ ~' + item.hrs_saved_mo + (state.lang === "ar" ? " ساعة/شهر" : " hrs/mo saved") + "</span>" +
+          "</div>" +
+          '<div class="sys-ind">' + esc(ind) + "</div>" +
+          '<h3 class="sys-title">' + esc(title) + "</h3>" +
+          '<p class="sys-desc">' + esc(desc) + "</p>" +
+          '<div class="mini-tools">' + toolsHtml + "</div>" +
+        "</div>" +
+        "<div>" +
+          '<div class="card-pricing">' +
+            "<div>" +
+              '<span class="pilot-price">' + esc(fmtMoney(item.pilot_usd)) + "</span>" +
+              '<span class="std-price">' + esc(fmtMoney(item.price_usd)) + "</span>" +
+              '<div style="font-size:0.72rem;color:var(--muted);">' + esc(t("pilotNote")) + "</div>" +
+            "</div>" +
+            '<div style="text-align:end;">' +
+              '<div style="font-size:0.76rem;color:#818cf8;font-weight:700;">🤝 ' + esc(t("partnerPayout")) + " " + esc(fmtMoney(item.agency_comm_usd)) + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="card-actions">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-open-sys="' + esc(item.id) + '">' + esc(t("inspectBtn")) + "</button>" +
+            '<button type="button" class="btn ' + (bundled ? "btn-emerald" : "btn-ghost") + ' btn-sm" data-toggle-bundle="' + esc(item.id) + '">' + esc(bundled ? t("inBundle") : t("addBundle")) + "</button>" +
+          "</div>" +
+        "</div>" +
+      "</article>";
+    }).join("");
+  }
+
+  function renderBundleBar() {
+    var bar = document.getElementById("bundle-bar");
+    var sum = document.getElementById("bundle-summary");
+    var cmpBtn = document.getElementById("bundle-compare-btn");
+    if (!bar || !sum) return;
+    if (!state.bundle.length) {
+      bar.classList.remove("visible");
+      return;
+    }
+    var items = CATALOG.filter(function (x) { return state.bundle.indexOf(x.id) !== -1; });
+    var totalPilot = items.reduce(function (acc, x) { return acc + x.pilot_usd; }, 0);
+    var extraDisc = items.length >= 2 ? Math.round(totalPilot * 0.9) : totalPilot;
+    if (cmpBtn) {
+      cmpBtn.style.display = items.length >= 2 ? "inline-flex" : "none";
+      cmpBtn.textContent = state.lang === "ar" ? "⚖️ قارن الأنظمة المختارة" : "⚖️ Compare Side-by-Side";
+    }
+    sum.textContent = state.lang === "ar"
+      ? "📦 باقة مجمعة (" + items.length + " أنظمة) — الإجمالي المخفض: " + fmtMoney(extraDisc)
+      : "📦 Custom Bundle (" + items.length + " workflows) — Pilot Total: " + fmtMoney(extraDisc) + (items.length >= 2 ? " (Extra 10% Multi-System Off!)" : "");
+    bar.classList.add("visible");
+  }
+
+  function renderCompareModal() {
+    var modal = document.getElementById("compare-modal");
+    var body = document.getElementById("compare-modal-body");
+    if (!modal || !body) return;
+    var items = CATALOG.filter(function (x) { return state.bundle.indexOf(x.id) !== -1; });
+    if (items.length < 2) return;
+
+    var colsHead = "<th>" + (state.lang === "ar" ? "المعيار" : "Metric") + "</th>" +
+      items.map(function (x) {
+        return "<th><span class='id-pill mono'>" + esc(x.id) + "</span><div style='margin-top:5px;'>" + esc(state.lang === "ar" ? x.name_ar : x.name_en) + "</div></th>";
+      }).join("");
+
+    function makeRow(lbl, fn) {
+      return "<tr><td><strong>" + esc(lbl) + "</strong></td>" + items.map(function (x) { return "<td>" + fn(x) + "</td>"; }).join("") + "</tr>";
+    }
+
+    var rowsHtml =
+      makeRow(state.lang === "ar" ? "سعر تجربة الـ 48 ساعة (-20%)" : "20% Off Pilot Setup", function (x) { return "<strong style='color:var(--emerald);'>" + esc(fmtMoney(x.pilot_usd)) + "</strong>"; }) +
+      makeRow(state.lang === "ar" ? "عمولة الوكالة الشريكة (20%)" : "20% Agency Partner Fee", function (x) { return esc(fmtMoney(x.agency_comm_usd)); }) +
+      makeRow(state.lang === "ar" ? "الساعات الموفرة شهرياً" : "Est. Hours Saved / Month", function (x) { return "⏱ ~" + x.hrs_saved_mo + " hrs/mo"; }) +
+      makeRow(state.lang === "ar" ? "الأدوات المربوطة" : "Integrated Stack", function (x) { return esc((x.tools || []).join(", ")); }) +
+      makeRow(state.lang === "ar" ? "مراحل الحماية والـ Nodes" : "Validated Pipeline Stages", function (x) { return (x.nodes || []).length + " stages (BasicResume + Dedup)"; });
+
+    body.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+        "<h3>" + (state.lang === "ar" ? "⚖️ مقارنة معمارية ومالية جنباً إلى جنب" : "⚖️ Side-by-Side Workflow Architecture & ROI Comparison") + "</h3>" +
+        '<button type="button" class="btn btn-ghost btn-sm" id="close-compare-modal">✕</button>' +
+      "</div>" +
+      '<div class="comp-table-wrap" style="margin-bottom:16px;"><table class="comp-table"><thead><tr>' + colsHead + "</tr></thead><tbody>" + rowsHtml + "</tbody></table></div>" +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;">' +
+        '<button type="button" class="btn btn-emerald" id="compare-book-bundle">🚀 ' + (state.lang === "ar" ? "احجز الباقة المجمعة بخصم إضافي 10%" : "Book Combined Bundle (-10% Extra)") + "</button>" +
+      "</div>";
+
+    modal.classList.add("open");
+  }
+
+  function renderSysModal(sysId) {
+    var item = null;
+    for (var i = 0; i < CATALOG.length; i++) {
+      if (CATALOG[i].id === sysId) { item = CATALOG[i]; break; }
+    }
+    if (!item) return;
+    state.activeSysId = sysId;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "#sys=" + encodeURIComponent(sysId));
+    }
+
+    var modal = document.getElementById("sys-modal");
+    var body = document.getElementById("sys-modal-body");
+    if (!modal || !body) return;
+
+    var title = state.lang === "ar" ? item.name_ar : item.name_en;
+    var ind = state.lang === "ar" ? item.industry_ar : item.industry_en;
+    var desc = state.lang === "ar" ? item.summary_ar : item.summary_en;
+
+    var tabHtml =
+      '<button type="button" class="filter-tab' + (state.activeModalTab === "graph" ? " active" : "") + '" data-mtab="graph">' + (state.lang === "ar" ? "🔗 مخطط الـ Nodes والمحاكاة الحية" : "🔗 Node Pipeline & Live Simulator") + "</button>" +
+      '<button type="button" class="filter-tab' + (state.activeModalTab === "ledger" ? " active" : "") + '" data-mtab="ledger">' + (state.lang === "ar" ? "📊 هيكل شيت المراجعة والـ Payload" : "📊 Output Ledger & Test Payload") + "</button>";
+
+    var innerPane = "";
+    if (state.activeModalTab === "graph") {
+      var nodes = item.nodes || [];
+      var nodesHtml = nodes.map(function (n, idx) {
+        var lbl = state.lang === "ar" ? n.ar : n.en;
+        var arrow = idx < nodes.length - 1 ? '<div class="flow-arrow">↓</div>' : "";
+        return '<div class="wf-node" id="sim-node-' + idx + '">' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+            '<span class="id-pill mono">' + (idx + 1) + "</span>" +
+            "<strong>" + esc(lbl) + "</strong>" +
+          "</div>" +
+          '<span class="node-badge nb-' + esc(n.type) + '">' + esc(n.type) + "</span>" +
+        "</div>" + arrow;
+      }).join("");
+
+      innerPane =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px;" class="no-print">' +
+          '<label style="font-size:0.82rem;color:var(--amber);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' +
+            '<input type="checkbox" id="sim-outage-toggle"' + (state.simOutage ? " checked" : "") + " /> " +
+            esc(state.lang === "ar" ? "⚡ محاكاة انقطاع API 502 لاختبار درع BasicResume" : "⚡ Simulate API 502 Outage (Test BasicResume Shield)") +
+          "</label>" +
+          '<button type="button" class="btn btn-emerald btn-sm" id="run-sim-btn">▶ ' + (state.lang === "ar" ? "تشغيل محاكاة حية الآن" : "Run Live Payload Simulation") + "</button>" +
+        "</div>" +
+        '<div class="node-canvas">' + nodesHtml + "</div>" +
+        '<div class="sim-console" id="sim-console">' +
+          '<div class="sim-line"><span class="sim-ts">[READY]</span> Blueprint <strong>' + esc(item.id) + '</strong> loaded (' + nodes.length + ' validated stages). Toggle "Simulate API 502 Outage" above to test fault recovery!</div>' +
+        "</div>";
+    } else {
+      var colsHtml = (item.ledger_columns || []).map(function (c) {
+        return '<span class="tool-chip active mono">' + esc(c) + "</span>";
+      }).join(" ");
+      innerPane =
+        '<h4 style="margin-bottom:8px;">' + (state.lang === "ar" ? "أعمدة سجل المراجعة التلقائي (Google Sheets / ERP Ledger):" : "Audit-Ready Output Ledger Columns:") + "</h4>" +
+        '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;">' + colsHtml + "</div>" +
+        '<h4 style="margin-bottom:8px;">' + (state.lang === "ar" ? "عينة الـ JSON التجريبية (Sample Webhook Input):" : "Sanitized Sample Webhook Payload:") + "</h4>" +
+        '<pre class="sim-console mono" style="margin-top:0;">' + esc(JSON.stringify(item.sample_payload || {}, null, 2)) + "</pre>";
+    }
+
+    body.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+        "<div>" +
+          '<span class="id-pill mono">' + esc(item.id) + "</span> " +
+          '<span class="hrs-pill">' + esc(item.platform) + "</span>" +
+          '<h2 id="sys-modal-title" style="margin-top:8px;font-size:1.35rem;">' + esc(title) + "</h2>" +
+          '<div class="sys-ind" style="margin-top:3px;">' + esc(ind) + "</div>" +
+        "</div>" +
+        '<button type="button" class="btn btn-ghost btn-sm no-print" id="close-sys-modal">✕</button>' +
+      "</div>" +
+      '<p style="color:var(--text-soft);font-size:0.92rem;margin-top:10px;">' + esc(desc) + "</p>" +
+      '<div class="modal-tabs no-print">' + tabHtml + "</div>" +
+      innerPane +
+      '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
+        "<div>" +
+          '<span class="pilot-price">' + esc(fmtMoney(item.pilot_usd)) + "</span>" +
+          '<span class="std-price">' + esc(fmtMoney(item.price_usd)) + "</span>" +
+          '<div style="font-size:0.78rem;color:var(--muted);">20% Off Pilot • 🤝 20% Agency Fee: ' + esc(fmtMoney(item.agency_comm_usd)) + "</div>" +
+        "</div>" +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-copy-deeplink">🔗 ' + (state.lang === "ar" ? "نسخ رابط السيستم" : "Copy System Link") + "</button>" +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-print-scope">📄 ' + (state.lang === "ar" ? "حفظ عرض فني PDF" : "Export PDF Scope") + "</button>" +
+          '<button type="button" class="btn btn-primary btn-sm" data-book-sys="' + esc(item.id) + '">🚀 ' + (state.lang === "ar" ? "احجز تجربة 48 ساعة" : "Deploy 48h Pilot") + "</button>" +
+        "</div>" +
+      "</div>";
+
+    modal.classList.add("open");
+  }
+
+  function runSimulation() {
+    if (!state.activeSysId) return;
+    var item = null;
+    for (var i = 0; i < CATALOG.length; i++) {
+      if (CATALOG[i].id === state.activeSysId) { item = CATALOG[i]; break; }
+    }
+    if (!item) return;
+    clearInterval(state.simTimer);
+    var outChk = document.getElementById("sim-outage-toggle");
+    if (outChk) state.simOutage = !!outChk.checked;
+    var con = document.getElementById("sim-console");
+    if (!con) return;
+
+    var nodes = item.nodes || [];
+    nodes.forEach(function (_, idx) {
+      var el = document.getElementById("sim-node-" + idx);
+      if (el) { el.classList.remove("sim-active"); el.classList.remove("sim-warn"); }
+    });
+
+    con.innerHTML = '<div class="sim-line"><span class="sim-ts">[00:00.012]</span> Incoming webhook payload received for <strong>' + esc(item.id) + "</strong>...</div>";
+    var step = 0;
+    state.simTimer = setInterval(function () {
+      if (step >= nodes.length) {
+        clearInterval(state.simTimer);
+        con.innerHTML += '<div class="sim-line sim-ok"><span class="sim-ts">[00:01.420]</span> ✅ HTTP 200 OK — Execution completed cleanly. Zero duplicates, audit row committed!</div>';
+        con.scrollTop = con.scrollHeight;
+        return;
+      }
+      var n = nodes[step];
+      nodes.forEach(function (_, idx) {
+        var el = document.getElementById("sim-node-" + idx);
+        if (!el) return;
+        el.classList.remove("sim-active");
+        el.classList.remove("sim-warn");
+        if (idx === step) {
+          if (state.simOutage && (n.type === "ai" || n.type === "shield")) el.classList.add("sim-warn");
+          else el.classList.add("sim-active");
+        }
+      });
+      var ms = (180 + step * 215).toString().padStart(3, "0");
+      var msg = state.lang === "ar" ? n.ar : n.en;
+      if (state.simOutage && n.type === "ai") {
+        con.innerHTML += '<div class="sim-line sim-warn-txt"><span class="sim-ts">[00:00.' + ms + ']</span> ⚠️ Simulated HTTP 502 Timeout on external AI endpoint → Rerouting to BasicResume Shield...</div>';
+      } else if (state.simOutage && n.type === "shield") {
+        con.innerHTML += '<div class="sim-line sim-ok"><span class="sim-ts">[00:00.' + ms + ']</span> 🛡️ BasicResume + ifempty() Fallback Engaged — Transaction rescued with zero downtime!</div>';
+      } else {
+        con.innerHTML += '<div class="sim-line"><span class="sim-ts">[00:00.' + ms + ']</span> Stage ' + (step + 1) + ' (' + esc(n.type.toUpperCase()) + '): ' + esc(msg) + ' <span class="sim-ok">✓ PASS</span></div>';
+      }
+      con.scrollTop = con.scrollHeight;
+      step++;
+    }, 300);
+  }
+
+  function syncContactLinks() {
+    var ta = document.getElementById("brief-textarea");
+    var gm = document.getElementById("gmail-web-link");
+    var mt = document.getElementById("default-mailto-link");
+    if (!ta) return;
+    var val = ta.value || "";
+    var subj = state.activeContactSubj || "48-Hour Automation Pilot Inquiry";
+    if (gm) gm.href = "https://mail.google.com/mail/?view=cm&fs=1&to=yosef.amr.mohamed1@gmail.com&su=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(val);
+    if (mt) mt.href = "mailto:yosef.amr.mohamed1@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(val);
+  }
+
+  function openContactDrawer(mode, presetSysId) {
+    var modal = document.getElementById("contact-modal");
+    var body = document.getElementById("contact-modal-body");
+    if (!modal || !body) return;
+
+    var selectedIds = presetSysId ? [presetSysId] : (state.bundle.length ? state.bundle.slice() : ["fin-05"]);
+    var selectedNames = CATALOG.filter(function (x) { return selectedIds.indexOf(x.id) !== -1; })
+      .map(function (x) { return x.id + " (" + x.name_en + " — Pilot " + fmtMoney(x.pilot_usd) + ")"; });
+
+    var isPartner = mode === "partner";
+    state.activeContactSubj = isPartner
+      ? "20% Agency Partner / White-Label Inquiry"
+      : "48-Hour Risk-Free Pilot Request (" + selectedIds.join(", ") + ")";
+
+    var defaultBrief = isPartner
+      ? "Hi Yosef,\n\nWe run a B2B/eCommerce/Accounting agency and want to explore your 20% Referral / White-Label Partner track across your 37 Make.com & n8n systems.\n\nAgency Website:\nPrimary Client Stack (Shopify / HubSpot / Xero):\n"
+      : "Hi Yosef,\n\nWe would like to test the following workflow(s) under your 48-Hour Live Proof Pilot (20% Case-Study Discount, pay after verification):\n- " + selectedNames.join("\n- ") + "\n\nCompany Website:\nCurrent Tools (CRM / Accounting / Channels):\n";
+
+    body.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+        "<h3>" + esc(isPartner ? (state.lang === "ar" ? "🤝 تفعيل شراكة الوكالات (20% عمولة / White-Label)" : "🤝 20% Agency Partner & White-Label Onboarding") : (state.lang === "ar" ? "🚀 حجز تجربة الـ 48 ساعة (بدون مقدم)" : "🚀 Book Your 48-Hour Zero-Risk Pilot")) + "</h3>" +
+        '<button type="button" class="btn btn-ghost btn-sm" id="close-contact-modal">✕</button>' +
+      "</div>" +
+      '<p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">' +
+        esc(state.lang === "ar" ? "عدّل الرسالة الجاهزة بالأسفل وابعتها بضغطة واحدة عبر Gmail Web أو انسخها أو تواصل مباشرة على LinkedIn:" : "Customize your pre-filled brief below and launch directly in Gmail Web, your mail app, or LinkedIn DM (links update live as you type):") +
+      "</p>" +
+      '<textarea id="brief-textarea" class="input-field" style="width:100%;min-height:155px;margin-bottom:14px;">' + esc(defaultBrief) + "</textarea>" +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;">' +
+        '<a class="btn btn-primary" id="gmail-web-link" href="#" target="_blank" rel="noopener">✉️ Open in Gmail Web</a>' +
+        '<button type="button" class="btn btn-emerald" id="copy-brief-btn">📋 Copy Brief + Email</button>' +
+        '<a class="btn btn-ghost" id="default-mailto-link" href="#">📨 Open Default Mail App</a>' +
+        '<a class="btn btn-ghost" href="https://www.linkedin.com/in/yosef-amr-447a37416/" target="_blank" rel="noopener">🔗 Message on LinkedIn</a>' +
+      "</div>";
+
+    syncContactLinks();
+    var taEl = document.getElementById("brief-textarea");
+    if (taEl) taEl.addEventListener("input", syncContactLinks);
+
+    modal.classList.add("open");
+  }
+
+  function renderCmdkList(q) {
+    var box = document.getElementById("cmdk-results");
+    if (!box) return;
+    var clean = (q || "").trim().toLowerCase();
+    var matches = CATALOG.filter(function (x) {
+      if (!clean) return x.featured;
+      return (x.id + " " + x.name_en + " " + x.name_ar + " " + x.industry_en + " " + (x.tools || []).join(" ")).toLowerCase().indexOf(clean) !== -1;
+    }).slice(0, 10);
+
+    box.innerHTML = matches.map(function (x) {
+      var nm = state.lang === "ar" ? x.name_ar : x.name_en;
+      return '<button type="button" class="wf-node" style="width:100%;cursor:pointer;text-align:start;" data-cmdk-pick="' + esc(x.id) + '">' +
+        '<span><strong class="mono" style="color:#818cf8;">' + esc(x.id) + "</strong> — " + esc(nm) + "</span>" +
+        '<span class="hrs-pill">' + esc(fmtMoney(x.pilot_usd)) + "</span>" +
+      "</button>";
+    }).join("");
+  }
+
+  function bindEvents() {
+    document.addEventListener("click", function (e) {
+      var tEl = e.target;
+      if (!tEl || !tEl.closest) return;
+
+      var mTool = tEl.closest("[data-match-tool]");
+      if (mTool) {
+        var mt = mTool.getAttribute("data-match-tool");
+        var mi = state.matcherTools.indexOf(mt);
+        if (mi === -1) state.matcherTools.push(mt);
+        else state.matcherTools.splice(mi, 1);
+        renderMatcher();
+        return;
+      }
+
+      if (tEl.id === "matcher-bundle-btn") {
+        var top3 = (tEl.getAttribute("data-top3") || "").split(",").filter(Boolean);
+        top3.forEach(function (id) {
+          if (state.bundle.indexOf(id) === -1) state.bundle.push(id);
+        });
+        renderGrid();
+        renderBundleBar();
+        showToast(state.lang === "ar" ? "تمت إضافة أفضل 3 أنظمة للباقة!" : "Added Top 3 matched workflows to Bundle!");
+        return;
+      }
+
+      var catBtn = tEl.closest("[data-cat]");
+      if (catBtn) {
+        state.cat = catBtn.getAttribute("data-cat");
+        renderFilters();
+        renderGrid();
+        return;
+      }
+
+      var toolBtn = tEl.closest("[data-tool]");
+      if (toolBtn) {
+        state.tool = toolBtn.getAttribute("data-tool");
+        renderFilters();
+        renderGrid();
+        return;
+      }
+
+      var openBtn = tEl.closest("[data-open-sys]");
+      if (openBtn) {
+        state.activeModalTab = "graph";
+        renderSysModal(openBtn.getAttribute("data-open-sys"));
+        return;
+      }
+
+      var mtab = tEl.closest("[data-mtab]");
+      if (mtab && state.activeSysId) {
+        state.activeModalTab = mtab.getAttribute("data-mtab");
+        renderSysModal(state.activeSysId);
+        return;
+      }
+
+      var bBtn = tEl.closest("[data-toggle-bundle]");
+      if (bBtn) {
+        var bid = bBtn.getAttribute("data-toggle-bundle");
+        var ix = state.bundle.indexOf(bid);
+        if (ix === -1) state.bundle.push(bid);
+        else state.bundle.splice(ix, 1);
+        renderGrid();
+        renderBundleBar();
+        return;
+      }
+
+      var bookSys = tEl.closest("[data-book-sys]");
+      if (bookSys) {
+        var sid = bookSys.getAttribute("data-book-sys");
+        document.getElementById("sys-modal").classList.remove("open");
+        openContactDrawer("pilot", sid);
+        return;
+      }
+
+      var cmdkPick = tEl.closest("[data-cmdk-pick]");
+      if (cmdkPick) {
+        document.getElementById("cmdk-modal").classList.remove("open");
+        state.activeModalTab = "graph";
+        renderSysModal(cmdkPick.getAttribute("data-cmdk-pick"));
+        return;
+      }
+
+      var faqBtn = tEl.closest(".faq-q");
+      if (faqBtn) {
+        var item = faqBtn.closest(".faq-item");
+        if (item) item.classList.toggle("open");
+        return;
+      }
+
+      if (tEl.id === "run-sim-btn") { runSimulation(); return; }
+      if (tEl.id === "bundle-compare-btn") { renderCompareModal(); return; }
+      if (tEl.id === "close-compare-modal" || tEl.id === "compare-modal") {
+        document.getElementById("compare-modal").classList.remove("open");
+        return;
+      }
+      if (tEl.id === "compare-book-bundle") {
+        document.getElementById("compare-modal").classList.remove("open");
+        openContactDrawer("pilot", null);
+        return;
+      }
+      if (tEl.id === "close-sys-modal" || tEl.id === "sys-modal") {
+        clearInterval(state.simTimer);
+        state.activeSysId = null;
+        document.getElementById("sys-modal").classList.remove("open");
+        return;
+      }
+      if (tEl.id === "close-contact-modal" || tEl.id === "contact-modal") {
+        document.getElementById("contact-modal").classList.remove("open");
+        return;
+      }
+      if (tEl.id === "cmdk-btn") {
+        document.getElementById("cmdk-modal").classList.add("open");
+        renderCmdkList("");
+        var ci = document.getElementById("cmdk-input");
+        if (ci) { ci.value = ""; ci.focus(); }
+        return;
+      }
+      if (tEl.id === "cmdk-close" || tEl.id === "cmdk-modal") {
+        document.getElementById("cmdk-modal").classList.remove("open");
+        return;
+      }
+      if (tEl.id === "lang-btn") {
+        state.lang = state.lang === "en" ? "ar" : "en";
+        localStorage.setItem("ya_lang", state.lang);
+        applyThemeAndLang();
+        return;
+      }
+      if (tEl.id === "theme-btn") {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("ya_theme", state.theme);
+        applyThemeAndLang();
+        return;
+      }
+      if (tEl.id === "ribbon-cta-btn" || tEl.id === "nav-book-btn" || tEl.id === "cta-pilot" || tEl.id === "btn-open-pilot-drawer" || tEl.id === "bundle-review-btn") {
+        openContactDrawer("pilot", null);
+        return;
+      }
+      if (tEl.id === "btn-open-partner-drawer") {
+        openContactDrawer("partner", null);
+        return;
+      }
+      if (tEl.id === "bundle-clear-btn") {
+        state.bundle = [];
+        renderGrid();
+        renderBundleBar();
+        return;
+      }
+      if (tEl.id === "reset-filters-btn") {
+        state.cat = "all"; state.tool = "all"; state.query = "";
+        var si = document.getElementById("search-input");
+        if (si) si.value = "";
+        renderFilters();
+        renderGrid();
+        return;
+      }
+      if (tEl.id === "btn-print-scope") {
+        window.print();
+        return;
+      }
+      if (tEl.id === "btn-copy-deeplink" && state.activeSysId) {
+        var url = "https://yosefamr-eng.github.io/#sys=" + state.activeSysId;
+        if (navigator.clipboard) navigator.clipboard.writeText(url);
+        showToast(state.lang === "ar" ? "تم نسخ الرابط المباشر للسيستم!" : "Copied direct system link!");
+        return;
+      }
+      if (tEl.id === "copy-brief-btn") {
+        var ta = document.getElementById("brief-textarea");
+        var txt = "To: yosef.amr.mohamed1@gmail.com\n\n" + (ta ? ta.value : "");
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        showToast(state.lang === "ar" ? "تم نسخ الرسالة والإيميل بنجاح!" : "Copied brief + email to clipboard!");
+        return;
+      }
+      if (tEl.id === "footer-copy-email") {
+        if (navigator.clipboard) navigator.clipboard.writeText("yosef.amr.mohamed1@gmail.com");
+        showToast("Copied: yosef.amr.mohamed1@gmail.com");
+      }
+    });
+
+    var currSel = document.getElementById("currency-select");
+    if (currSel) {
+      currSel.value = state.currency;
+      currSel.addEventListener("change", function (e) {
+        state.currency = e.target.value;
+        localStorage.setItem("ya_curr", state.currency);
+        updateCalculators();
+        renderMatcher();
+        renderGrid();
+        renderBundleBar();
+        if (state.activeSysId) renderSysModal(state.activeSysId);
+      });
+    }
+
+    var searchIn = document.getElementById("search-input");
+    if (searchIn) {
+      searchIn.addEventListener("input", function (e) {
+        state.query = e.target.value || "";
+        renderGrid();
+      });
+    }
+
+    var sortSel = document.getElementById("sort-select");
+    if (sortSel) {
+      sortSel.addEventListener("change", function (e) {
+        state.sort = e.target.value;
+        renderGrid();
+      });
+    }
+
+    ["roi-vol", "roi-mins", "roi-rate", "ag-deals", "ag-ticket", "ag-markup"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", updateCalculators);
+    });
+
+    var cmdkIn = document.getElementById("cmdk-input");
+    if (cmdkIn) {
+      cmdkIn.addEventListener("input", function (e) { renderCmdkList(e.target.value); });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("cmdk-modal").classList.add("open");
+        renderCmdkList("");
+        var ci = document.getElementById("cmdk-input");
+        if (ci) { ci.value = ""; ci.focus(); }
+      } else if (e.key === "Escape") {
+        clearInterval(state.simTimer);
+        ["sys-modal", "contact-modal", "cmdk-modal"].forEach(function (mid) {
+          var m = document.getElementById(mid);
+          if (m) m.classList.remove("open");
+        });
+      }
+    });
+  }
+
+  function handleInitialHash() {
+    var h = window.location.hash || "";
+    var m = h.match(/#sys=([A-Za-z0-9_-]+)/);
+    if (m && m[1]) {
+      renderSysModal(m[1]);
+    }
+  }
+
+  applyThemeAndLang();
+  bindEvents();
+  handleInitialHash();
+})();
