@@ -1,5 +1,5 @@
 {
-  "current_version": "v26.0",
+  "current_version": "v27.0",
   "loop_active": true,
   "instruction": "On EVERY cron trigger (9 AM, 1 PM, 5 PM, 9 PM), run python audit_site.py, fix any issues, build the next pending feature below, mark it shipped with timestamp, commit & push live to https://yosefamr-eng.github.io!",
   "backlog": [
@@ -7,7 +7,7 @@
     { "id": "feat-26", "status": "shipped_2026-12-01_v25", "title": "Side-by-Side Multi-System Visual Architecture Comparator" },
     { "id": "feat-29", "status": "shipped_2026-12-01_v25", "title": "Simulated API 502 Outage Shield Test inside Live Simulator" },
     { "id": "feat-27", "status": "shipped_2026-12-02_v26", "title": "Interactive 30-Second Bottleneck Diagnostic Quiz", "description": "3-step executive wizard prescribing exact workflow + 48h Pilot ROI." },
-    { "id": "feat-28", "status": "pending", "title": "Agency White-Label Unbranded Client PDF Mode", "description": "Allow agency partners to enter their Agency Name & Markup % and print an unbranded client proposal." },
+    { "id": "feat-28", "status": "shipped_2026-12-02_1300_v27", "title": "Agency White-Label Unbranded Client PDF Mode", "description": "Allow agency partners to enter their Agency Name & Markup % and print an unbranded client proposal." },
     { "id": "feat-30", "status": "pending", "title": "Post-Launch Managed Retainer & SLA Support Tier Estimator", "description": "Optional $250-$500/mo Hypercare & API Monitoring SLA selector." },
     { "id": "feat-31", "status": "pending", "title": "GCC Regional Compliance Filter (UAE FTA VAT / Ejari / DEWA Shams / ZATCA) vs UK (FCA / HMRC)", "description": "1-click regional compliance filter pill." },
     { "id": "feat-32", "status": "pending", "title": "1-Click 'Share With My CEO / Slack Approval Snippet' Generator", "description": "Generates a 4-line ROI + Pilot summary formatted for Slack/Teams." },

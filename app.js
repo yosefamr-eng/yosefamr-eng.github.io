@@ -171,6 +171,9 @@
     quizOpen: false,
     activeSysId: null,
     activeModalTab: "graph",
+    wlEnabled: false,
+    wlAgencyName: "",
+    wlMarkupPct: 30,
     simOutage: false,
     activeContactSubj: "",
     simTimer: null
@@ -669,7 +672,13 @@
 
     var tabHtml =
       '<button type="button" class="filter-tab' + (state.activeModalTab === "graph" ? " active" : "") + '" data-mtab="graph">' + (state.lang === "ar" ? "🔗 مخطط الـ Nodes والمحاكاة الحية" : "🔗 Node Pipeline & Live Simulator") + "</button>" +
-      '<button type="button" class="filter-tab' + (state.activeModalTab === "ledger" ? " active" : "") + '" data-mtab="ledger">' + (state.lang === "ar" ? "📊 هيكل شيت المراجعة والـ Payload" : "📊 Output Ledger & Test Payload") + "</button>";
+      '<button type="button" class="filter-tab' + (state.activeModalTab === "ledger" ? " active" : "") + '" data-mtab="ledger">' + (state.lang === "ar" ? "📊 هيكل شيت المراجعة والـ Payload" : "📊 Output Ledger & Test Payload") + "</button>" +
+      '<button type="button" class="filter-tab' + (state.activeModalTab === "whitelabel" ? " active" : "") + '" data-mtab="whitelabel">' + (state.lang === "ar" ? "🏷️ وضع الوكالات (White-Label PDF)" : "🏷️ White-Label Agency PDF") + "</button>";
+
+    var wholesaleUsd = item.pilot_usd;
+    var retailUsd = Math.round(wholesaleUsd * (1 + (Number(state.wlMarkupPct) || 0) / 100));
+    var netAgencyProfit = retailUsd - wholesaleUsd;
+    var agencyBrand = (state.wlAgencyName || "").trim() || (state.lang === "ar" ? "اسم وكالتك الشريكة" : "Your Agency Partner");
 
     var innerPane = "";
     if (state.activeModalTab === "graph") {
@@ -698,7 +707,7 @@
         '<div class="sim-console" id="sim-console">' +
           '<div class="sim-line"><span class="sim-ts">[READY]</span> Blueprint <strong>' + esc(item.id) + '</strong> loaded (' + nodes.length + ' validated stages). Toggle "Simulate API 502 Outage" above to test fault recovery!</div>' +
         "</div>";
-    } else {
+    } else if (state.activeModalTab === "ledger") {
       var colsHtml = (item.ledger_columns || []).map(function (c) {
         return '<span class="tool-chip active mono">' + esc(c) + "</span>";
       }).join(" ");
@@ -707,9 +716,53 @@
         '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;">' + colsHtml + "</div>" +
         '<h4 style="margin-bottom:8px;">' + (state.lang === "ar" ? "عينة الـ JSON التجريبية (Sample Webhook Input):" : "Sanitized Sample Webhook Payload:") + "</h4>" +
         '<pre class="sim-console mono" style="margin-top:0;">' + esc(JSON.stringify(item.sample_payload || {}, null, 2)) + "</pre>";
+    } else {
+      var pNodes = (item.nodes || []).map(function (n, idx) {
+        return '<div style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;font-size:0.84rem;"><strong>' + (idx + 1) + ".</strong> " + esc(state.lang === "ar" ? n.ar : n.en) + "</div>";
+      }).join("");
+      innerPane =
+        '<div class="glass-panel partner-border no-print" style="padding:14px;margin-bottom:14px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
+            '<strong>' + (state.lang === "ar" ? "🏷️ إعداد عرض فني باسم وكالتك (بدون اسم يوسف عمرو في الـ PDF)" : "🏷️ Generate Unbranded Client Proposal PDF Under Your Agency Name") + "</strong>" +
+            '<label style="font-size:0.84rem;font-weight:700;color:var(--emerald);cursor:pointer;"><input type="checkbox" id="wl-enable-chk"' + (state.wlEnabled ? " checked" : "") + " /> " + (state.lang === "ar" ? "تفعيل وضع White-Label" : "Enable White-Label Mode") + "</label>" +
+          "</div>" +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">' +
+            '<input type="text" id="wl-agency-input" class="input-field" placeholder="' + (state.lang === "ar" ? "اكتب اسم وكالتك (مثال: Charle Agency)" : "Your Agency Name (e.g. Six & Flow)") + '" value="' + esc(state.wlAgencyName) + '" />' +
+            '<select id="wl-markup-select" class="select-field">' +
+              [20, 30, 40, 50].map(function (m) { return '<option value="' + m + '"' + (Number(state.wlMarkupPct) === m ? " selected" : "") + '>+' + m + '% Agency Markup</option>'; }).join("") +
+            "</select>" +
+            '<button type="button" class="btn btn-emerald btn-sm" id="wl-apply-print-btn">🖨️ ' + (state.lang === "ar" ? "معاينة وطباعة عرض العميل PDF" : "Apply & Print Client PDF") + "</button>" +
+          "</div>" +
+          '<div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">' +
+            (state.lang === "ar" ? "سعر الجملة للوكالة (-20%): " : "Your 20%-Off Wholesale Cost: ") + "<strong>" + esc(fmtMoney(wholesaleUsd)) + "</strong> • " +
+            (state.lang === "ar" ? "سعر البيع لعميلك: " : "Client Quote Price: ") + "<strong>" + esc(fmtMoney(retailUsd)) + "</strong> • " +
+            (state.lang === "ar" ? "صافي ربح وكالتك: " : "Your Net Agency Profit: ") + '<strong style="color:var(--emerald);">+' + esc(fmtMoney(netAgencyProfit)) + "</strong>" +
+          "</div>" +
+        "</div>" +
+        '<h4 style="margin-bottom:8px;">' + (state.lang === "ar" ? "نطاق التسليم الفني للعميل (48h Live Proof):" : "Client-Facing Technical Architecture Scope (48h Live Proof):") + "</h4>" + pNodes;
     }
 
+    var wlBannerHtml = state.wlEnabled
+      ? '<div style="padding:10px 14px;border-radius:10px;border:1px solid var(--emerald);background:var(--emerald-soft);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+          '<strong>🏢 ' + (state.lang === "ar" ? "مُقدَّم حصرياً من: " : "Prepared Exclusively by: ") + esc(agencyBrand) + "</strong>" +
+          '<span style="font-size:0.8rem;">' + (state.lang === "ar" ? "عرض فني وتجربة حية خلال 48 ساعة" : "Turnkey Architecture Scope & 48h Sandbox Proof") + "</span>" +
+        "</div>"
+      : "";
+
+    var priceBlockHtml = state.wlEnabled
+      ? '<div>' +
+          '<span class="pilot-price">' + esc(fmtMoney(retailUsd)) + "</span>" +
+          '<div style="font-size:0.78rem;color:var(--muted);">' + (state.lang === "ar" ? "استثمار التأسيس الكامل (شامل تجربة 48 ساعة حية)" : "Turnkey Implementation Investment (Includes 48h Live Proof)") + "</div>" +
+          '<div class="no-print" style="font-size:0.76rem;color:var(--emerald);font-weight:700;">🏷️ White-Label Active — Agency Net Profit: +' + esc(fmtMoney(netAgencyProfit)) + "</div>" +
+        "</div>"
+      : "<div>" +
+          '<span class="pilot-price">' + esc(fmtMoney(item.pilot_usd)) + "</span>" +
+          '<span class="std-price">' + esc(fmtMoney(item.price_usd)) + "</span>" +
+          '<div style="font-size:0.78rem;color:var(--muted);">20% Off Pilot • 🤝 20% Agency Fee: ' + esc(fmtMoney(item.agency_comm_usd)) + "</div>" +
+        "</div>";
+
     body.innerHTML =
+      wlBannerHtml +
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
         "<div>" +
           '<span class="id-pill mono">' + esc(item.id) + "</span> " +
@@ -723,11 +776,7 @@
       '<div class="modal-tabs no-print">' + tabHtml + "</div>" +
       innerPane +
       '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
-        "<div>" +
-          '<span class="pilot-price">' + esc(fmtMoney(item.pilot_usd)) + "</span>" +
-          '<span class="std-price">' + esc(fmtMoney(item.price_usd)) + "</span>" +
-          '<div style="font-size:0.78rem;color:var(--muted);">20% Off Pilot • 🤝 20% Agency Fee: ' + esc(fmtMoney(item.agency_comm_usd)) + "</div>" +
-        "</div>" +
+        priceBlockHtml +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">' +
           '<button type="button" class="btn btn-ghost btn-sm" id="btn-copy-deeplink">🔗 ' + (state.lang === "ar" ? "نسخ رابط السيستم" : "Copy System Link") + "</button>" +
           '<button type="button" class="btn btn-ghost btn-sm" id="btn-print-scope">📄 ' + (state.lang === "ar" ? "حفظ عرض فني PDF" : "Export PDF Scope") + "</button>" +
@@ -1024,6 +1073,25 @@
         return;
       }
       if (tEl.id === "btn-print-scope") {
+        window.print();
+        return;
+      }
+      if (tEl.id === "wl-enable-chk") {
+        var agIn = document.getElementById("wl-agency-input");
+        var mkSel = document.getElementById("wl-markup-select");
+        if (agIn) state.wlAgencyName = agIn.value || "";
+        if (mkSel) state.wlMarkupPct = Number(mkSel.value) || 30;
+        state.wlEnabled = !!tEl.checked;
+        if (state.activeSysId) renderSysModal(state.activeSysId);
+        return;
+      }
+      if (tEl.id === "wl-apply-print-btn") {
+        var agIn2 = document.getElementById("wl-agency-input");
+        var mkSel2 = document.getElementById("wl-markup-select");
+        if (agIn2) state.wlAgencyName = agIn2.value || "";
+        if (mkSel2) state.wlMarkupPct = Number(mkSel2.value) || 30;
+        state.wlEnabled = true;
+        if (state.activeSysId) renderSysModal(state.activeSysId);
         window.print();
         return;
       }

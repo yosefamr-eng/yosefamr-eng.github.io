@@ -87,6 +87,13 @@ docListeners.click.forEach(fn => fn({ target: { id: "run-sim-btn", closest: () =
 for (let i = 0; i < 9; i++) if (sandbox._lastIntervalFn) sandbox._lastIntervalFn();
 if (!elements["sim-console"].innerHTML.includes("HTTP 200 OK")) throw new Error("502 Simulator test failed!");
 
+elements["wl-agency-input"] = makeEl("wl-agency-input");
+elements["wl-agency-input"].value = "Charle Agency";
+elements["wl-markup-select"] = makeEl("wl-markup-select");
+elements["wl-markup-select"].value = "30";
+docListeners.click.forEach(fn => fn({ target: { id: "wl-apply-print-btn", closest: () => null } }));
+if (!elements["sys-modal-body"].innerHTML.includes("Charle Agency")) throw new Error("White-Label Agency PDF mode failed!");
+
 docListeners.click.forEach(fn => fn({ target: { id: "cta-pilot", closest: () => null } }));
 elements["brief-textarea"].value = "ACME_DYNAMIC_SYNC_OK";
 (elements["brief-textarea"].listeners.input || []).forEach(fn => fn());
