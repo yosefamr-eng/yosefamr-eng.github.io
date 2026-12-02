@@ -66,8 +66,15 @@ if (!elements["sys-modal"].classList.contains("open")) throw new Error("Deep-lin
 if (!elements["systems-grid"].innerHTML.includes("fin-05")) throw new Error("Catalog grid render failed!");
 if (!elements["matcher-output"].innerHTML.includes("h/mo")) throw new Error("Stack matcher render failed!");
 
+elements["quiz-dept"].value = "supplychain";
+elements["quiz-pain"].value = "reconcile";
+elements["quiz-scale"].value = "1.6";
+docListeners.click.forEach(fn => fn({ target: { id: "quiz-run-btn", closest: () => null } }));
+if (!elements["quiz-result"].innerHTML.includes("Start 48h Pilot")) throw new Error("Bottleneck Quiz prescription failed!");
+
 docListeners.click.forEach(fn => fn({ target: { id: "lang-btn", closest: () => null } }));
 if (sandbox.document.documentElement.attrs.dir !== "rtl") throw new Error("Arabic RTL switch failed!");
+if (!elements["quiz-result"].innerHTML.includes("ابدأ تجربة 48 ساعة")) throw new Error("Bottleneck Quiz Arabic i18n failed!");
 
 for (const curr of ["AED", "GBP", "SAR", "USD"]) {
   elements["currency-select"].value = curr;

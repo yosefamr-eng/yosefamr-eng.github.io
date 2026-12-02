@@ -168,6 +168,7 @@
     sort: "featured",
     bundle: [],
     matcherTools: ["Xero", "Slack"],
+    quizOpen: false,
     activeSysId: null,
     activeModalTab: "graph",
     simOutage: false,
@@ -259,6 +260,34 @@
     setTxt("btn-open-partner-drawer", t("btnPartnerDrawer"));
     setTxt("tl-title", t("tlTitle"));
     setTxt("tl-sub", t("tlSub"));
+    setTxt("quiz-tag", state.lang === "ar" ? "🩺 تشخيص اختناقات شركتك في 30 ثانية" : "🩺 30-Second Bottleneck Diagnostic");
+    setTxt("quiz-title", state.lang === "ar" ? "مش متأكد تبدأ بأي سيستم؟ شخّص أعلى أتمتة عائداً لشركتك فوراً" : "Not Sure Where to Start? Diagnose Your #1 High-ROI Workflow");
+    setTxt("quiz-sub", state.lang === "ar" ? "اختر القسم، وأكبر مشكلة تشغيلية، وحجم العمليات الشهري للحصول على روشتة فورية بتكلفة الـ Pilot وفترة استردادها." : "Pick your department, #1 operational bottleneck, and monthly volume to get a custom 48h Pilot prescription & payback estimate.");
+    setTxt("quiz-run-btn", state.lang === "ar" ? "⚡ رشّح أفضل سيستم لشركتي" : "⚡ Prescribe My Best System");
+    var qd = document.getElementById("quiz-dept");
+    if (qd) {
+      var qdv = qd.value || "finance";
+      qd.innerHTML = state.lang === "ar"
+        ? '<option value="finance">💰 المالية والمحاسبة والضرائب</option><option value="revops">📈 المبيعات والـ CRM والوكالات</option><option value="supplychain">🚚 التجارة الإلكترونية والجمارك والمطاعم</option><option value="realestate">🏗️ العقارات والتصميم والطاقة الشمسية</option><option value="specialized">🏥 العيادات والمحاماة والمؤتمرات</option>'
+        : '<option value="finance">💰 Finance, CFO &amp; Tax</option><option value="revops">📈 Sales, CRM &amp; Agencies</option><option value="supplychain">🚚 E-Commerce, Customs &amp; F&amp;B</option><option value="realestate">🏗️ Real Estate, Design &amp; Solar</option><option value="specialized">🏥 Clinics, Legal &amp; Events</option>';
+      qd.value = qdv;
+    }
+    var qp = document.getElementById("quiz-pain");
+    if (qp) {
+      var qpv = qp.value || "reconcile";
+      qp.innerHTML = state.lang === "ar"
+        ? '<option value="reconcile">المطابقة اليدوية وأخطاء المراجعة</option><option value="speed">بطء الرد على العملاء والـ SLA</option><option value="approvals">نقص المستندات وتأخر الاعتمادات</option>'
+        : '<option value="reconcile">Manual Reconciliation &amp; Audit Errors</option><option value="speed">Slow Lead / Client Response SLA</option><option value="approvals">Missing Docs, Revisions &amp; Sign-Offs</option>';
+      qp.value = qpv;
+    }
+    var qs = document.getElementById("quiz-scale");
+    if (qs) {
+      var qsv = qs.value || "1.6";
+      qs.innerHTML = state.lang === "ar"
+        ? '<option value="1">📊 أقل من 500 عملية/شهر (فريق صغير)</option><option value="1.6">🚀 500–2,500 عملية/شهر (نمو متوسط)</option><option value="2.4">🏢 +2,500 عملية/شهر (شركة كبرى)</option>'
+        : '<option value="1">📊 &lt;500 ops/mo (Lean Desk)</option><option value="1.6">🚀 500–2,500 ops/mo (Scaling Team)</option><option value="2.4">🏢 2,500+ ops/mo (Enterprise Volume)</option>';
+      qs.value = qsv;
+    }
     setTxt("matcher-tag", state.lang === "ar" ? "🎯 مرشّح الأنظمة الذكي في 15 ثانية" : "🎯 15-Second Stack Matcher");
     setTxt("matcher-title", state.lang === "ar" ? "اختر البرامج الموجودة في شركتك حالياً ← واعرف أفضل 3 أنظمة ليك فوراً" : "Select Your Current Tools → Get Your Top 3 Recommended Automations");
     setTxt("matcher-sub", state.lang === "ar" ? "اضغط على أداة أو أكتر من الأدوات اللي فريقك بيستخدمها عشان يظهرلك أعلى 3 أنظمة توفيراً للوقت." : "Click 1 or more apps your team already uses to generate an instant tailored roadmap.");
@@ -274,6 +303,7 @@
 
     renderTimeline();
     renderMatcher();
+    if (state.quizOpen) renderQuizPrescription();
     renderComparison();
     renderFaq();
     updateCalculators();
@@ -281,6 +311,43 @@
     renderGrid();
     renderBundleBar();
     if (state.activeSysId) renderSysModal(state.activeSysId);
+  }
+
+  function renderQuizPrescription() {
+    var qDept = (document.getElementById("quiz-dept") || {}).value || "finance";
+    var qPain = (document.getElementById("quiz-pain") || {}).value || "reconcile";
+    var qScale = parseFloat((document.getElementById("quiz-scale") || {}).value || "1.6") || 1.6;
+    var kw = qPain === "reconcile" ? ["reconcil", "match", "audit", "customs", "payout"] : qPain === "speed" ? ["lead", "sla", "triage", "vip", "waitlist"] : ["approval", "sign-off", "onboarding", "kyc", "variation"];
+    var pool = CATALOG.filter(function (s) { return s.cat_key === qDept; });
+    if (!pool.length) pool = CATALOG.slice();
+    pool.sort(function (a, b) {
+      var sa = kw.some(function (k) { return (a.name_en + " " + a.summary_en).toLowerCase().indexOf(k) !== -1; }) ? 100 : 0;
+      var sb = kw.some(function (k) { return (b.name_en + " " + b.summary_en).toLowerCase().indexOf(k) !== -1; }) ? 100 : 0;
+      return (sb + b.hrs_saved_mo) - (sa + a.hrs_saved_mo);
+    });
+    var best = pool[0];
+    var qOut = document.getElementById("quiz-result");
+    if (qOut && best) {
+      var bName = state.lang === "ar" ? best.name_ar : best.name_en;
+      var bSum = state.lang === "ar" ? best.summary_ar : best.summary_en;
+      var savedHrs = Math.round(best.hrs_saved_mo * qScale);
+      var savedUsdMo = Math.max(350, savedHrs * 35);
+      var paybackDays = Math.max(4, Math.round((best.pilot_usd / savedUsdMo) * 30));
+      var inBundle = state.bundle.indexOf(best.id) !== -1;
+      qOut.innerHTML = '<div class="wf-node sim-active" style="flex-wrap:wrap;justify-content:space-between;gap:14px;">' +
+        '<div style="flex:1;min-width:250px;"><span class="id-pill mono">' + esc(best.id) + '</span> <strong style="margin-inline-start:8px;font-size:1rem;">' + esc(bName) + '</strong>' +
+        '<div style="font-size:0.83rem;color:var(--muted);margin-top:5px;">' + esc(bSum) + '</div>' +
+        '<div style="font-size:0.84rem;margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;">' +
+        '<span>⏱ <strong>~' + savedHrs + (state.lang === "ar" ? " ساعة/شهر توفير" : " hrs/mo saved") + '</strong></span>' +
+        '<span>💰 ' + (state.lang === "ar" ? "قيمة الوقت الموفر: " : "Est. Labor Saved: ") + '<strong style="color:var(--emerald);">' + esc(fmtMoney(savedUsdMo)) + '/mo</strong></span>' +
+        '<span>⚡ ' + (state.lang === "ar" ? "استرداد التكلفة خلال: " : "Est. Payback: ") + '<strong>~' + paybackDays + (state.lang === "ar" ? " يوم" : " days") + '</strong></span>' +
+        '<span>🏷️ ' + (state.lang === "ar" ? "تجربة 48 ساعة (خصم 20%): " : "48h Pilot (-20%): ") + '<strong style="color:var(--emerald);">' + esc(fmtMoney(best.pilot_usd)) + '</strong></span>' +
+        '</div></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-open-sys="' + esc(best.id) + '">' + esc(t("inspectBtn")) + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-toggle-bundle="' + esc(best.id) + '">' + esc(inBundle ? t("inBundle") : t("addBundle")) + '</button>' +
+        '<button type="button" class="btn btn-emerald btn-sm" data-book-sys="' + esc(best.id) + '">' + (state.lang === "ar" ? "🚀 ابدأ تجربة 48 ساعة" : "🚀 Start 48h Pilot") + '</button></div></div>';
+    }
   }
 
   function renderMatcher() {
@@ -820,6 +887,12 @@
         return;
       }
 
+      if (tEl.id === "quiz-run-btn") {
+        state.quizOpen = true;
+        renderQuizPrescription();
+        return;
+      }
+
       var catBtn = tEl.closest("[data-cat]");
       if (catBtn) {
         state.cat = catBtn.getAttribute("data-cat");
@@ -981,6 +1054,7 @@
         localStorage.setItem("ya_curr", state.currency);
         updateCalculators();
         renderMatcher();
+        if (state.quizOpen) renderQuizPrescription();
         renderGrid();
         renderBundleBar();
         if (state.activeSysId) renderSysModal(state.activeSysId);

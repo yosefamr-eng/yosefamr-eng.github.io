@@ -163,6 +163,40 @@
       <div class="timeline-grid" id="timeline-container"></div>
     </section>
 
+    <!-- Interactive 30-Second Bottleneck Diagnostic Quiz (Pass 26 / feat-27) -->
+    <section id="quiz-sec" style="margin-bottom:28px;">
+      <div class="glass-panel pilot-border">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <span class="tag-badge tag-emerald" id="quiz-tag">🩺 30-Second Bottleneck Diagnostic</span>
+            <h3 id="quiz-title" style="font-size:1.18rem;">Not Sure Where to Start? Diagnose Your #1 High-ROI Workflow</h3>
+            <p id="quiz-sub" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">Pick your department, #1 operational bottleneck, and monthly volume to get a custom 48h Pilot prescription &amp; payback estimate.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px;">
+          <select id="quiz-dept" class="select-field" aria-label="Primary Department">
+            <option value="finance">💰 Finance, CFO &amp; Tax</option>
+            <option value="revops">📈 Sales, CRM &amp; Agencies</option>
+            <option value="supplychain">🚚 E-Commerce, Customs &amp; F&amp;B</option>
+            <option value="realestate">🏗️ Real Estate, Design &amp; Solar</option>
+            <option value="specialized">🏥 Clinics, Legal &amp; Events</option>
+          </select>
+          <select id="quiz-pain" class="select-field" aria-label="Main Bottleneck">
+            <option value="reconcile">Manual Reconciliation &amp; Audit Errors</option>
+            <option value="speed">Slow Lead / Client Response SLA</option>
+            <option value="approvals">Missing Docs, Revisions &amp; Sign-Offs</option>
+          </select>
+          <select id="quiz-scale" class="select-field" aria-label="Monthly Volume Scale">
+            <option value="1">📊 &lt;500 ops/mo (Lean Desk)</option>
+            <option value="1.6" selected>🚀 500–2,500 ops/mo (Scaling Team)</option>
+            <option value="2.4">🏢 2,500+ ops/mo (Enterprise Volume)</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="quiz-run-btn">⚡ Prescribe My Best System</button>
+        </div>
+        <div id="quiz-result"></div>
+      </div>
+    </section>
+
     <!-- Interactive 15-Second Tech-Stack Matcher (Pass 19 / feat-25) -->
     <section id="matcher-sec" style="margin-bottom:46px;">
       <div class="glass-panel partner-border">
