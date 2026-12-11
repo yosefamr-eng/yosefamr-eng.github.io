@@ -17,9 +17,9 @@
       cmdk: "Quick Find",
       bookNav: "🚀 Book 48h Pilot",
       eyebrow: "Fault-Tolerant B2B Automation Engineering • UK • EU • UAE • KSA",
-      heroTitle: '37 Turnkey <span class="grad-text">AI & Make.com Systems</span> Deployed on Your Stack in 48 Hours',
+      heroTitle: '38 Turnkey <span class="grad-text">AI & Make.com Systems</span> Deployed on Your Stack in 48 Hours',
       heroSub: "Stop gambling on fragile Zaps or 6-week custom agency scopes. Every workflow below is pre-engineered with idempotent Data Store deduplication, BasicResume API fallbacks, and live audit ledgers—testable right inside your browser.",
-      ctaBrowse: "Explore All 37 Workflows ↓",
+      ctaBrowse: "Explore All 38 Workflows ↓",
       ctaPilot: "🟢 Claim 20% Case-Study Pilot",
       ctaPartner: "🤝 20% Agency Partner Calculator",
       kpi1: "Validated Make.com & n8n Systems",
@@ -50,9 +50,9 @@
       btnPartnerDrawer: "🤝 Lock In 20% Agency Partner Rate",
       tlTitle: "How Your 48-Hour Zero-Risk Pilot Works",
       tlSub: "You keep 100% ownership of your Make.com / n8n workspace and API keys—and settle only after seeing real results.",
-      catTitle: "Interactive 37-System Architecture & Live Simulation Catalog",
+      catTitle: "Interactive 38-System Architecture & Live Simulation Catalog",
       catSub: "Click any system to inspect its visual node pipeline, run a live test payload simulation, or export a 1-page PDF scope.",
-      searchPh: "Search 37 systems, Xero, HubSpot, HS-Code...",
+      searchPh: "Search 38 systems, MSP, Xero, HubSpot, HS-Code...",
       allCat: "All Systems",
       allTools: "All Tools",
       pilotNote: "20% Off Case-Study Pilot",
@@ -81,7 +81,7 @@
         { q: "Where does the automation run, and who owns the credentials?", a: "100% inside YOUR own Make.com or n8n account. Your API keys, Xero/HubSpot tokens, and customer data never leave your infrastructure, and you keep full ownership forever." },
         { q: "How does the 20% Agency Partner / White-Label track work?", a: "Two flexible options: (1) Introduce a client and receive a 20% cash commission on settlement, or (2) Get a flat 20% wholesale partner discount and bill your client directly under your agency's brand while I deliver behind the scenes under NDA." },
         { q: "Why aren't raw .blueprint.json files downloadable publicly?", a: "To protect proprietary prompt engineering and client IP. You can test the live node simulation right here in the browser, and full native .blueprint.json files + CSV templates are handed over into your workspace upon deployment." },
-        { q: "Can you customize any of the 37 workflows to our exact ERP or CRM?", a: "Yes—every blueprint is modular. Whether you use Xero, QuickBooks, Zoho, Odoo, HubSpot, Pipedrive, Salesforce, Shopify, or custom REST webhooks, the trigger and ledger nodes swap cleanly within the 48h sprint." }
+        { q: "Can you customize any of the 38 workflows to our exact ERP or CRM?", a: "Yes—every blueprint is modular. Whether you use Xero, QuickBooks, Zoho, Odoo, HubSpot, Pipedrive, Salesforce, Shopify, HaloPSA, or custom REST webhooks, the trigger and ledger nodes swap cleanly within the 48h sprint." }
       ]
     },
     ar: {
@@ -90,9 +90,9 @@
       cmdk: "بحث سريع",
       bookNav: "🚀 احجز تجربة 48 ساعة",
       eyebrow: "هندسة أنظمة أوتوميشن للشركات بدون أخطاء • الإمارات • السعودية • بريطانيا • أوروبا",
-      heroTitle: '37 سيستم أوتوميشن <span class="grad-text">بالـ AI و Make.com</span> جاهزين للتشغيل في شركتك خلال 48 ساعة',
+      heroTitle: '38 سيستم أوتوميشن <span class="grad-text">بالـ AI و Make.com</span> جاهزين للتشغيل في شركتك خلال 48 ساعة',
       heroSub: "بدل الانتظار شهور أو الاعتماد على سيناريوهات بدائية بتقع عند أول عطل، كل الأنظمة هنا مبنية مسبقاً بحماية منع التكرار (Data Store) ودرع BasicResume وسجلات مراجعة لحظية — وتقدر تحاكي تشغيلها دلوقتي قدام عينك.",
-      ctaBrowse: "استكشف الـ 37 سيستم بالكامل ↓",
+      ctaBrowse: "استكشف الـ 38 سيستم بالكامل ↓",
       ctaPilot: "🟢 احصل على خصم 20% + تجربة قبل الدفع",
       ctaPartner: "🤝 حاسبة عمولة الـ 20% للوكالات",
       kpi1: "سيستم Make.com و n8n مفحوص وجاهز",
@@ -123,9 +123,9 @@
       btnPartnerDrawer: "🤝 انضم لبرنامج شركاء الـ 20%",
       tlTitle: "إزاي بتمشي تجربة الـ 48 ساعة بدون أي مخاطرة؟",
       tlSub: "السيستم بيتبني بالكامل داخل حسابك الخاص وتحت ملكيتك 100% — ومبتدفعش غير بعد ما تشوفه شغال فعلياً.",
-      catTitle: "كتالوج الـ 37 سيستم التفاعلي ومحاكي التشغيل الحي",
+      catTitle: "كتالوج الـ 38 سيستم التفاعلي ومحاكي التشغيل الحي",
       catSub: "اضغط على أي سيستم لمشاهدة مخطط الـ Nodes، تشغيل محاكاة حية للبيانات، أو استخراج عرض فني ومالي PDF في ثانية.",
-      searchPh: "ابحث في الـ 37 سيستم، Xero، العقارات، الجمارك، المطاعم...",
+      searchPh: "ابحث في الـ 38 سيستم، MSP، Xero، العقارات، الجمارك، المطاعم...",
       allCat: "كل الأنظمة",
       allTools: "كل الأدوات",
       pilotNote: "سعر تجربة الـ Case-Study (-20%)",
@@ -153,7 +153,7 @@
         { q: "هل بدفع أي مقدم قبل تجربة الـ 48 ساعة؟", a: "لا يوجد أي دفعة مقدمة للشركات الجادة؛ بنجرب السيستم على عينة بيانات تجريبية أولاً، وبتدفع السعر المخفض 20% فقط بعد التأكد من نجاحه." },
         { q: "فين بيشتغل السيستم ومين بيملك الحسابات والبيانات؟", a: "السيستم بيشتغل 100% داخل حساب شركتك على Make.com أو n8n، وكل مفاتيح الـ API والبيانات تحت ملكيتك الكاملة." },
         { q: "إزاي بيشتغل نظام الـ 20% للوكالات؟", a: "تقدر تختار إما عمولة إحالة كاش 20% فور إتمام الصفقة، أو خصم شريك 20% وتبيع السيستم باسم وكالتك لعميلك بالسعر اللي تحدده وإحنا ننفذ بالكامل في الخلفية." },
-        { q: "هل ينفع تعديل أي سيستم من الـ 37 ليناسب برنامج المحاسبة أو الـ CRM عندنا؟", a: "أكيد — كل الأنظمة معيارية ونقدر نربطها بـ Xero أو QuickBooks أو Odoo أو Zoho أو HubSpot أو Pipedrive أو Shopify خلال نفس الـ 48 ساعة." }
+        { q: "هل ينفع تعديل أي سيستم من الـ 38 ليناسب برنامج المحاسبة أو الـ CRM عندنا؟", a: "أكيد — كل الأنظمة معيارية ونقدر نربطها بـ Xero أو QuickBooks أو Odoo أو Zoho أو HubSpot أو Pipedrive أو Shopify أو HaloPSA خلال نفس الـ 48 ساعة." }
       ]
     }
   };
@@ -174,6 +174,7 @@
     wlEnabled: false,
     wlAgencyName: "",
     wlMarkupPct: 30,
+    slaTier: "none",
     simOutage: false,
     activeContactSubj: "",
     simTimer: null
@@ -193,6 +194,34 @@
     var val = Math.round(Number(usd || 0) * cfg.rate);
     var numStr = val.toLocaleString("en-US");
     return cfg.after ? numStr + cfg.sym : cfg.sym + numStr;
+  }
+
+  function getSlaTierInfo(tier) {
+    if (tier === "pro") {
+      return {
+        key: "pro",
+        usd: 250,
+        partnerUsd: 50,
+        en: "Managed API Watch & Monthly Tuning (4h Response SLA)",
+        ar: "باقة المتابعة الشهرية وصيانة الـ APIs (استجابة خلال 4 ساعات)"
+      };
+    }
+    if (tier === "enterprise") {
+      return {
+        key: "enterprise",
+        usd: 500,
+        partnerUsd: 100,
+        en: "24/7 Mission-Critical SLA & Unlimited Minor Tweaks (1h Response)",
+        ar: "باقة الطوارئ الحرجة 24/7 وتعديلات شهرية مفتوحة (استجابة خلال ساعة)"
+      };
+    }
+    return {
+      key: "none",
+      usd: 0,
+      partnerUsd: 0,
+      en: "14-Day Free Hypercare Included (Self-Managed Thereafter)",
+      ar: "شامل 14 يوم ضمان ومتابعة مجانية بعد الإطلاق (إدارة ذاتية بعدها)"
+    };
   }
 
   function t(key) {
@@ -749,16 +778,38 @@
         "</div>"
       : "";
 
+    var slaInfo = getSlaTierInfo(state.slaTier);
+    var slaMonthlyBadge = slaInfo.usd > 0
+      ? ' <span style="font-size:0.86rem;color:var(--emerald);font-weight:700;">+ ' + esc(fmtMoney(slaInfo.usd)) + (state.lang === "ar" ? "/شهر SLA" : "/mo SLA") + "</span>"
+      : "";
+
+    var slaBarHtml =
+      '<div class="sla-estimator-bar no-print">' +
+        '<div style="flex:1;min-width:220px;">' +
+          '<div style="font-size:0.82rem;font-weight:800;color:var(--emerald);">🛡️ ' + (state.lang === "ar" ? "باقة الدعم والصيانة الشهرية بعد التسليم (اختياري):" : "Optional Post-Launch Managed Retainer & SLA Tier:") + "</div>" +
+          '<div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">' +
+            (slaInfo.usd > 0
+              ? (state.lang === "ar" ? "عمولة شهرية مستمرة للوكالة الشريكة (20%): " : "20% Recurring Monthly Agency Partner Share: ") + '<strong style="color:#818cf8;">+' + esc(fmtMoney(slaInfo.partnerUsd)) + (state.lang === "ar" ? "/شهر" : "/mo") + "</strong>"
+              : (state.lang === "ar" ? "كل مشروع يشمل 14 يوم ضمان مجاني — أو اختر باقة صيانة ومراقبة شهرية." : "Every pilot includes 14-day free hypercare—or add ongoing API monitoring & SLA coverage.")) +
+          "</div>" +
+        "</div>" +
+        '<select id="sla-tier-select" class="select-field" style="min-width:270px;" aria-label="Post-Launch Managed SLA Tier">' +
+          '<option value="none"' + (state.slaTier === "none" ? " selected" : "") + ">" + esc(state.lang === "ar" ? "0$ / شهر — 14 يوم ضمان مجاني فقط" : "$0/mo — 14-Day Free Hypercare Only") + "</option>" +
+          '<option value="pro"' + (state.slaTier === "pro" ? " selected" : "") + ">+" + esc(fmtMoney(250)) + esc(state.lang === "ar" ? "/شهر — مراقبة APIs واستجابة 4 ساعات" : "/mo — Managed API Watch & 4h SLA") + "</option>" +
+          '<option value="enterprise"' + (state.slaTier === "enterprise" ? " selected" : "") + ">+" + esc(fmtMoney(500)) + esc(state.lang === "ar" ? "/شهر — طوارئ 24/7 واستجابة خلال ساعة" : "/mo — 24/7 Critical 1h SLA + Tweaks") + "</option>" +
+        "</select>" +
+      "</div>";
+
     var priceBlockHtml = state.wlEnabled
       ? '<div>' +
-          '<span class="pilot-price">' + esc(fmtMoney(retailUsd)) + "</span>" +
+          '<span class="pilot-price">' + esc(fmtMoney(retailUsd)) + "</span>" + slaMonthlyBadge +
           '<div style="font-size:0.78rem;color:var(--muted);">' + (state.lang === "ar" ? "استثمار التأسيس الكامل (شامل تجربة 48 ساعة حية)" : "Turnkey Implementation Investment (Includes 48h Live Proof)") + "</div>" +
-          '<div class="no-print" style="font-size:0.76rem;color:var(--emerald);font-weight:700;">🏷️ White-Label Active — Agency Net Profit: +' + esc(fmtMoney(netAgencyProfit)) + "</div>" +
+          '<div class="no-print" style="font-size:0.76rem;color:var(--emerald);font-weight:700;">🏷️ White-Label Active — Agency Net Profit: +' + esc(fmtMoney(netAgencyProfit)) + (slaInfo.usd > 0 ? " (+" + esc(fmtMoney(slaInfo.partnerUsd)) + "/mo recurring)" : "") + "</div>" +
         "</div>"
       : "<div>" +
           '<span class="pilot-price">' + esc(fmtMoney(item.pilot_usd)) + "</span>" +
-          '<span class="std-price">' + esc(fmtMoney(item.price_usd)) + "</span>" +
-          '<div style="font-size:0.78rem;color:var(--muted);">20% Off Pilot • 🤝 20% Agency Fee: ' + esc(fmtMoney(item.agency_comm_usd)) + "</div>" +
+          '<span class="std-price">' + esc(fmtMoney(item.price_usd)) + "</span>" + slaMonthlyBadge +
+          '<div style="font-size:0.78rem;color:var(--muted);">20% Off Pilot • 🤝 20% Agency Fee: ' + esc(fmtMoney(item.agency_comm_usd)) + (slaInfo.usd > 0 ? " (+" + esc(fmtMoney(slaInfo.partnerUsd)) + "/mo)" : "") + "</div>" +
         "</div>";
 
     body.innerHTML =
@@ -775,6 +826,7 @@
       '<p style="color:var(--text-soft);font-size:0.92rem;margin-top:10px;">' + esc(desc) + "</p>" +
       '<div class="modal-tabs no-print">' + tabHtml + "</div>" +
       innerPane +
+      slaBarHtml +
       '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
         priceBlockHtml +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">' +
@@ -865,9 +917,14 @@
       ? "20% Agency Partner / White-Label Inquiry"
       : "48-Hour Risk-Free Pilot Request (" + selectedIds.join(", ") + ")";
 
+    var slaChosen = getSlaTierInfo(state.slaTier);
+    var slaBriefLine = slaChosen.usd > 0
+      ? "\nPost-Launch Managed Support Plan: " + slaChosen.en + " (+" + fmtMoney(slaChosen.usd) + "/mo)"
+      : "\nPost-Launch Support Plan: 14-Day Free Hypercare Included";
+
     var defaultBrief = isPartner
-      ? "Hi Yosef,\n\nWe run a B2B/eCommerce/Accounting agency and want to explore your 20% Referral / White-Label Partner track across your 37 Make.com & n8n systems.\n\nAgency Website:\nPrimary Client Stack (Shopify / HubSpot / Xero):\n"
-      : "Hi Yosef,\n\nWe would like to test the following workflow(s) under your 48-Hour Live Proof Pilot (20% Case-Study Discount, pay after verification):\n- " + selectedNames.join("\n- ") + "\n\nCompany Website:\nCurrent Tools (CRM / Accounting / Channels):\n";
+      ? "Hi Yosef,\n\nWe run a B2B/eCommerce/Accounting/MSP agency and want to explore your 20% Referral / White-Label Partner track across your 38 Make.com & n8n systems.\n\nAgency Website:\nPrimary Client Stack (Shopify / HubSpot / Xero / HaloPSA):\n"
+      : "Hi Yosef,\n\nWe would like to test the following workflow(s) under your 48-Hour Live Proof Pilot (20% Case-Study Discount, pay after verification):\n- " + selectedNames.join("\n- ") + slaBriefLine + "\n\nCompany Website:\nCurrent Tools (CRM / Accounting / Channels):\n";
 
     body.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
@@ -1111,6 +1168,14 @@
       if (tEl.id === "footer-copy-email") {
         if (navigator.clipboard) navigator.clipboard.writeText("yosef.amr.mohamed1@gmail.com");
         showToast("Copied: yosef.amr.mohamed1@gmail.com");
+      }
+    });
+
+    document.addEventListener("change", function (e) {
+      var target = e.target;
+      if (target && target.id === "sla-tier-select") {
+        state.slaTier = target.value || "none";
+        if (state.activeSysId) renderSysModal(state.activeSysId);
       }
     });
 

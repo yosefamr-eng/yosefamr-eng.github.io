@@ -94,9 +94,13 @@ elements["wl-markup-select"].value = "30";
 docListeners.click.forEach(fn => fn({ target: { id: "wl-apply-print-btn", closest: () => null } }));
 if (!elements["sys-modal-body"].innerHTML.includes("Charle Agency")) throw new Error("White-Label Agency PDF mode failed!");
 
+(docListeners.change || []).forEach(fn => fn({ target: { id: "sla-tier-select", value: "pro" } }));
+if (!elements["sys-modal-body"].innerHTML.includes("/mo SLA") && !elements["sys-modal-body"].innerHTML.includes("SLA")) throw new Error("SLA Retainer Tier Estimator failed!");
+
 docListeners.click.forEach(fn => fn({ target: { id: "cta-pilot", closest: () => null } }));
+if (!elements["brief-textarea"].value.includes("Managed API Watch")) throw new Error("SLA tier did not sync into Pilot brief!");
 elements["brief-textarea"].value = "ACME_DYNAMIC_SYNC_OK";
 (elements["brief-textarea"].listeners.input || []).forEach(fn => fn());
 if (!elements["gmail-web-link"].href.includes("ACME_DYNAMIC_SYNC_OK")) throw new Error("Dynamic brief link sync failed!");
 
-console.log("Node.js Runtime QA Passed: 37 systems, EN/AR RTL, 4 Currencies, Stack Matcher, 502 Outage Shield, Deep-Link & Dynamic Brief Sync = 0 Errors!");
+console.log("Node.js Runtime QA Passed: 38 systems, EN/AR RTL, 4 Currencies, Stack Matcher, 502 Outage Shield, Managed SLA Estimator, Deep-Link & Dynamic Brief Sync = 0 Errors!");

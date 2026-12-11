@@ -2926,5 +2926,93 @@ window.SYSTEMS_CATALOG = [
       "next_milestone_amount": "AED 65,000",
       "additional_revision_rate": "AED 4,500"
     }
+  },
+  {
+    "id": "ind-20261211-01",
+    "featured": true,
+    "name_en": "MSP Critical P1 Incident SLA Triage, Out-of-Scope Billable Work Guard & Xero Overage Billing Engine",
+    "name_ar": "سيستم شركات إدارة الـ IT والأمن السيبراني (MSP): فرز بلاغات الطوارئ P1 خلال ثوانٍ ومنع الساعات المجانية خارج العقد وفوترتها على Xero",
+    "industry_en": "IT Managed Services (MSP) & Cybersecurity Ops",
+    "industry_ar": "شركات إدارة الـ IT والدعم الفني والأمن السيبراني (MSP)",
+    "cat_key": "revops",
+    "cat_en": "Sales, CRM & Agencies",
+    "cat_ar": "المبيعات والـ CRM والوكالات",
+    "platform": "Make.com",
+    "tools": [
+      "Make.com",
+      "OpenAI",
+      "Xero",
+      "Data Store",
+      "Google Sheets",
+      "Slack",
+      "Gmail"
+    ],
+    "price_usd": 1750,
+    "pilot_usd": 1400,
+    "agency_comm_usd": 350,
+    "hrs_saved_mo": 42,
+    "summary_en": "Pages L3 engineers within 15-min SLA on P1 security/tenant outages while catching out-of-scope project tickets before unbilled MSP hours are lost—auto-sending Xero overage quotes.",
+    "summary_ar": "بيفرز تذاكر الدعم الفني لشركات الـ MSP لحظياً: يصعّد طوارئ الاختراقات وتوقف السيرفرات (P1) لمهندس L3 في ثوانٍ لحماية الـ SLA، ويكشف الطلبات والمشاريع اللي خارج عقد الصيانة الشهري قبل ما تتنفذ مجاناً ويبعت تسعيرة Xero لاعتماد العميل تلقائياً.",
+    "nodes": [
+      {
+        "type": "trigger",
+        "en": "PSA Ticket Webhook (HaloPSA / ConnectWise / Jira SM)",
+        "ar": "استقبال تذكرة الدعم لحظياً (HaloPSA / ConnectWise / Jira)"
+      },
+      {
+        "type": "shield",
+        "en": "Idempotent Data Store Ticket + Tenant Dedup Lock",
+        "ar": "قفل منع تكرار التذكرة في Data Store"
+      },
+      {
+        "type": "ai",
+        "en": "AI P1 Severity & Contract Scope Classifier (BasicResume Protected)",
+        "ar": "تصنيف خطورة البلاغ وفحص نطاق العقد بالـ AI مع حماية BasicResume"
+      },
+      {
+        "type": "ledger",
+        "en": "Store-First MSP SLA & Billable Overage Recovery Ledger",
+        "ar": "تسجيل فوري في سجل الـ SLA واسترداد الساعات القابلة للفوترة"
+      },
+      {
+        "type": "router",
+        "en": "3-Way SLA Router (P1 Outage / Out-of-Scope Xero Quote / BAU L1)",
+        "ar": "موزّع المسارات (طوارئ P1 / تسعيرة Xero خارج العقد / دعم اعتيادي)"
+      },
+      {
+        "type": "alert",
+        "en": "Instant #msp-p1-noc Slack Escalation & Revenue Recovery Alert",
+        "ar": "تنبيه فوري لفريق الطوارئ وحسابات العقود على Slack"
+      },
+      {
+        "type": "action",
+        "en": "Automated P1 SLA Confirmation or 1-Click Xero Quote Approval Email",
+        "ar": "إرسال تأكيد طوارئ P1 أو إيميل اعتماد تسعيرة Xero تلقائياً"
+      }
+    ],
+    "ledger_columns": [
+      "timestamp",
+      "psa_ticket_id",
+      "client_name",
+      "contract_tier",
+      "classification",
+      "sla_target_mins",
+      "est_billable_hours",
+      "overage_quote_usd"
+    ],
+    "sample_payload": {
+      "case": "out_of_scope_weekend_azure_migration",
+      "expected_route": "OUT_OF_SCOPE_BILLABLE",
+      "payload": {
+        "psa_ticket_id": "MSP-9412",
+        "tenant_domain": "mayfairlegal.co.uk",
+        "client_name": "Mayfair Legal Partners LLP",
+        "contract_tier": "BAU_Helpdesk_Only",
+        "requester_name": " Oliver Grant",
+        "requester_email": "it-poc@mayfairlegal.example",
+        "subject": "Weekend migration of 45 mailboxes + new Azure Virtual Desktop host pool",
+        "description": "Hi team, please set up a new Azure Virtual Desktop pool and migrate 45 finance & partner users this Sunday before 8 AM Monday."
+      }
+    }
   }
 ];

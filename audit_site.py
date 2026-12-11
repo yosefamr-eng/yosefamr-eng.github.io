@@ -44,10 +44,10 @@ else:
 
 json_part = raw_js.split("window.SYSTEMS_CATALOG =", 1)[1].strip().rstrip(";").strip()
 catalog = json.loads(json_part)
-if len(catalog) == 37:
-    ok("Catalog completeness verified: all 37 automation systems present")
+if len(catalog) == 38:
+    ok("Catalog completeness verified: all 38 automation systems present")
 else:
-    fail(f"Expected 37 systems, found {len(catalog)}")
+    fail(f"Expected 38 systems, found {len(catalog)}")
 
 bad_fields = []
 for s in catalog:
@@ -58,7 +58,7 @@ for s in catalog:
         bad_fields.append((s["id"], "pilot_usd_not_discounted"))
 
 if not bad_fields:
-    ok("Bilingual AR/EN metadata, 20% pilot math, nodes & sample payloads verified across all 37 systems")
+    ok("Bilingual AR/EN metadata, 20% pilot math, nodes & sample payloads verified across all 38 systems")
 else:
     fail(f"Broken system fields: {bad_fields[:5]}")
 
@@ -69,7 +69,7 @@ with open(os.path.join(SITE_DIR, "app.js"), "r", encoding="utf-8") as f:
     app_js = f.read()
 
 html_ids = set(re.findall(r'id="([^"]+)"', html))
-dynamic_ids = {"reset-filters-btn", "sys-modal-title", "run-sim-btn", "sim-outage-toggle", "sim-console", "close-sys-modal", "btn-copy-deeplink", "btn-print-scope", "close-contact-modal", "brief-textarea", "gmail-web-link", "copy-brief-btn", "default-mailto-link", "close-compare-modal", "compare-book-bundle", "wl-enable-chk", "wl-agency-input", "wl-markup-select", "wl-apply-print-btn"}
+dynamic_ids = {"reset-filters-btn", "sys-modal-title", "run-sim-btn", "sim-outage-toggle", "sim-console", "close-sys-modal", "btn-copy-deeplink", "btn-print-scope", "close-contact-modal", "brief-textarea", "gmail-web-link", "copy-brief-btn", "default-mailto-link", "close-compare-modal", "compare-book-bundle", "wl-enable-chk", "wl-agency-input", "wl-markup-select", "wl-apply-print-btn", "sla-tier-select"}
 referenced_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_js))
 missing_dom = referenced_ids - html_ids - dynamic_ids
 if not missing_dom:
