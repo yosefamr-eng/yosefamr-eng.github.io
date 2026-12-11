@@ -942,9 +942,12 @@
         '<a class="btn btn-ghost" href="https://www.linkedin.com/in/yosef-amr-447a37416/" target="_blank" rel="noopener">🔗 Message on LinkedIn</a>' +
       "</div>";
 
-    syncContactLinks();
     var taEl = document.getElementById("brief-textarea");
-    if (taEl) taEl.addEventListener("input", syncContactLinks);
+    if (taEl) {
+      taEl.value = defaultBrief;
+      taEl.addEventListener("input", syncContactLinks);
+    }
+    syncContactLinks();
 
     modal.classList.add("open");
   }
