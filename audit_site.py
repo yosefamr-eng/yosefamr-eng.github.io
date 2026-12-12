@@ -92,6 +92,27 @@ if rt.returncode == 0:
 else:
     fail(f"Runtime test failed: {rt.stderr}")
 
+# 6. Cache-busting & GitHub README parity guardrails
+if all(tag in html for tag in ("styles.css?v=", "systems_data.js?v=", "app.js?v=", "og-card.png?v=")):
+    ok("Cache-busting ?v= query parameters verified on CSS, JS & OG assets")
+else:
+    fail("Missing ?v= cache-busting query string on styles.css, systems_data.js, app.js, or og-card.png")
+
+n_sys = len(catalog)
+site_readme = open(os.path.join(SITE_DIR, "README.md"), "r", encoding="utf-8").read()
+if f"{n_sys} Turnkey Workflows" in site_readme and f"{n_sys - 1} Turnkey" not in site_readme:
+    ok(f"Storefront README.md synced to {n_sys} systems")
+else:
+    fail(f"Storefront README.md out of sync with {n_sys} systems")
+
+prof_readme_path = os.path.join(os.path.dirname(SITE_DIR), "yosefamr-eng", "README.md")
+if os.path.exists(prof_readme_path):
+    prof_readme = open(prof_readme_path, "r", encoding="utf-8").read()
+    if f"{n_sys}_Turnkey_Systems" in prof_readme and f"All {n_sys} Ready-to-Deploy" in prof_readme and f"{n_sys - 1}_Turnkey" not in prof_readme:
+        ok(f"GitHub Profile README.md synced to {n_sys} systems")
+    else:
+        fail(f"GitHub Profile README.md out of sync with {n_sys} systems")
+
 print(f"\nSUMMARY: {checks_passed} Audit Checks Passed | {len(errors)} Errors")
 if errors:
     raise SystemExit(1)
