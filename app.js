@@ -17,9 +17,9 @@
       cmdk: "Quick Find",
       bookNav: "🚀 Book 48h Pilot",
       eyebrow: "Fault-Tolerant B2B Automation Engineering • UK • EU • UAE • KSA",
-      heroTitle: '38 Turnkey <span class="grad-text">AI & Make.com Systems</span> Deployed on Your Stack in 48 Hours',
+      heroTitle: '39 Turnkey <span class="grad-text">AI & Make.com Systems</span> Deployed on Your Stack in 48 Hours',
       heroSub: "Stop gambling on fragile Zaps or 6-week custom agency scopes. Every workflow below is pre-engineered with idempotent Data Store deduplication, BasicResume API fallbacks, and live audit ledgers—testable right inside your browser.",
-      ctaBrowse: "Explore All 38 Workflows ↓",
+      ctaBrowse: "Explore All 39 Workflows ↓",
       ctaPilot: "🟢 Claim 20% Case-Study Pilot",
       ctaPartner: "🤝 20% Agency Partner Calculator",
       kpi1: "Validated Make.com & n8n Systems",
@@ -50,9 +50,9 @@
       btnPartnerDrawer: "🤝 Lock In 20% Agency Partner Rate",
       tlTitle: "How Your 48-Hour Zero-Risk Pilot Works",
       tlSub: "You keep 100% ownership of your Make.com / n8n workspace and API keys—and settle only after seeing real results.",
-      catTitle: "Interactive 38-System Architecture & Live Simulation Catalog",
+      catTitle: "Interactive 39-System Architecture & Live Simulation Catalog",
       catSub: "Click any system to inspect its visual node pipeline, run a live test payload simulation, or export a 1-page PDF scope.",
-      searchPh: "Search 38 systems, MSP, Xero, HubSpot, HS-Code...",
+      searchPh: "Search 39 systems, Odoo, MSP, Xero, HubSpot, HS-Code...",
       allCat: "All Systems",
       allTools: "All Tools",
       pilotNote: "20% Off Case-Study Pilot",
@@ -81,7 +81,7 @@
         { q: "Where does the automation run, and who owns the credentials?", a: "100% inside YOUR own Make.com or n8n account. Your API keys, Xero/HubSpot tokens, and customer data never leave your infrastructure, and you keep full ownership forever." },
         { q: "How does the 20% Agency Partner / White-Label track work?", a: "Two flexible options: (1) Introduce a client and receive a 20% cash commission on settlement, or (2) Get a flat 20% wholesale partner discount and bill your client directly under your agency's brand while I deliver behind the scenes under NDA." },
         { q: "Why aren't raw .blueprint.json files downloadable publicly?", a: "To protect proprietary prompt engineering and client IP. You can test the live node simulation right here in the browser, and full native .blueprint.json files + CSV templates are handed over into your workspace upon deployment." },
-        { q: "Can you customize any of the 38 workflows to our exact ERP or CRM?", a: "Yes—every blueprint is modular. Whether you use Xero, QuickBooks, Zoho, Odoo, HubSpot, Pipedrive, Salesforce, Shopify, HaloPSA, or custom REST webhooks, the trigger and ledger nodes swap cleanly within the 48h sprint." }
+        { q: "Can you customize any of the 39 workflows to our exact ERP or CRM?", a: "Yes—every blueprint is modular. Whether you use Xero, QuickBooks, Zoho, Odoo, HubSpot, Pipedrive, Salesforce, Shopify, HaloPSA, or custom REST webhooks, the trigger and ledger nodes swap cleanly within the 48h sprint." }
       ]
     },
     ar: {
@@ -90,9 +90,9 @@
       cmdk: "بحث سريع",
       bookNav: "🚀 احجز تجربة 48 ساعة",
       eyebrow: "هندسة أنظمة أوتوميشن للشركات بدون أخطاء • الإمارات • السعودية • بريطانيا • أوروبا",
-      heroTitle: '38 سيستم أوتوميشن <span class="grad-text">بالـ AI و Make.com</span> جاهزين للتشغيل في شركتك خلال 48 ساعة',
+      heroTitle: '39 سيستم أوتوميشن <span class="grad-text">بالـ AI و Make.com</span> جاهزين للتشغيل في شركتك خلال 48 ساعة',
       heroSub: "بدل الانتظار شهور أو الاعتماد على سيناريوهات بدائية بتقع عند أول عطل، كل الأنظمة هنا مبنية مسبقاً بحماية منع التكرار (Data Store) ودرع BasicResume وسجلات مراجعة لحظية — وتقدر تحاكي تشغيلها دلوقتي قدام عينك.",
-      ctaBrowse: "استكشف الـ 38 سيستم بالكامل ↓",
+      ctaBrowse: "استكشف الـ 39 سيستم بالكامل ↓",
       ctaPilot: "🟢 احصل على خصم 20% + تجربة قبل الدفع",
       ctaPartner: "🤝 حاسبة عمولة الـ 20% للوكالات",
       kpi1: "سيستم Make.com و n8n مفحوص وجاهز",
@@ -123,9 +123,9 @@
       btnPartnerDrawer: "🤝 انضم لبرنامج شركاء الـ 20%",
       tlTitle: "إزاي بتمشي تجربة الـ 48 ساعة بدون أي مخاطرة؟",
       tlSub: "السيستم بيتبني بالكامل داخل حسابك الخاص وتحت ملكيتك 100% — ومبتدفعش غير بعد ما تشوفه شغال فعلياً.",
-      catTitle: "كتالوج الـ 38 سيستم التفاعلي ومحاكي التشغيل الحي",
+      catTitle: "كتالوج الـ 39 سيستم التفاعلي ومحاكي التشغيل الحي",
       catSub: "اضغط على أي سيستم لمشاهدة مخطط الـ Nodes، تشغيل محاكاة حية للبيانات، أو استخراج عرض فني ومالي PDF في ثانية.",
-      searchPh: "ابحث في الـ 38 سيستم، MSP، Xero، العقارات، الجمارك، المطاعم...",
+      searchPh: "ابحث في الـ 39 سيستم، MSP، Xero، العقارات، الجمارك، المطاعم...",
       allCat: "كل الأنظمة",
       allTools: "كل الأدوات",
       pilotNote: "سعر تجربة الـ Case-Study (-20%)",
@@ -923,7 +923,7 @@
       : "\nPost-Launch Support Plan: 14-Day Free Hypercare Included";
 
     var defaultBrief = isPartner
-      ? "Hi Yosef,\n\nWe run a B2B/eCommerce/Accounting/MSP agency and want to explore your 20% Referral / White-Label Partner track across your 38 Make.com & n8n systems.\n\nAgency Website:\nPrimary Client Stack (Shopify / HubSpot / Xero / HaloPSA):\n"
+      ? "Hi Yosef,\n\nWe run a B2B/eCommerce/Accounting/MSP agency and want to explore your 20% Referral / White-Label Partner track across your 39 Make.com & n8n systems.\n\nAgency Website:\nPrimary Client Stack (Shopify / HubSpot / Xero / HaloPSA):\n"
       : "Hi Yosef,\n\nWe would like to test the following workflow(s) under your 48-Hour Live Proof Pilot (20% Case-Study Discount, pay after verification):\n- " + selectedNames.join("\n- ") + slaBriefLine + "\n\nCompany Website:\nCurrent Tools (CRM / Accounting / Channels):\n";
 
     body.innerHTML =

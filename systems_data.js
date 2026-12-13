@@ -3014,5 +3014,94 @@ window.SYSTEMS_CATALOG = [
         "description": "Hi team, please set up a new Azure Virtual Desktop pool and migrate 45 finance & partner users this Sunday before 8 AM Monday."
       }
     }
+  },
+  {
+    "id": "ind-20261213-01",
+    "featured": true,
+    "name_en": "Odoo ERP, Shopify & Xero Bi-Directional Order, Stock Reserve & Multi-Tax Reconciliation Engine",
+    "name_ar": "سيستم ربط Odoo ERP مع Shopify و Xero: مزامنة الطلبات وحجز المخزون وتسوية الضرائب متعددة العملات تلقائياً",
+    "industry_en": "Odoo ERP, Wholesale & Omnichannel E-Commerce",
+    "industry_ar": "شركات Odoo ERP والتجارة متعددة القنوات والمخازن",
+    "cat_key": "supplychain",
+    "cat_en": "Supply Chain, E-Com & F&B",
+    "cat_ar": "التجارة الإلكترونية، التوريد والمطاعم",
+    "platform": "Make.com",
+    "tools": [
+      "Make.com",
+      "Odoo",
+      "Shopify",
+      "Xero",
+      "OpenAI",
+      "Data Store",
+      "Google Sheets",
+      "Slack"
+    ],
+    "price_usd": 1850,
+    "pilot_usd": 1480,
+    "agency_comm_usd": 370,
+    "hrs_saved_mo": 46,
+    "summary_en": "Syncs Shopify Plus & B2B orders bi-directionally with Odoo ERP & Xero—reserving warehouse stock instantly, blocking duplicate sale.order webhooks via Data Store, and catching VAT/FTA rounding variances.",
+    "summary_ar": "يربط متاجر Shopify Plus وطلبات الجملة مباشرةً مع Odoo ERP و Xero: يحجز المخزون لحظياً، ويمنع تكرار أوامر البيع عبر Data Store، ويكتشف فروقات الضرائب وتعدد العملات محمياً بدرع BasicResume.",
+    "nodes": [
+      {
+        "type": "trigger",
+        "en": "Shopify Plus / B2B Order & Payment Webhook",
+        "ar": "استقبال طلب الشراء والدفع لحظياً (Shopify / B2B Webhook)"
+      },
+      {
+        "type": "dedup",
+        "en": "Idempotent Data Store Order Lock (order_id + channel)",
+        "ar": "قفل Data Store لمنع تكرار أوامر البيع أو خصم المخزون مرتين"
+      },
+      {
+        "type": "ai",
+        "en": "AI SKU, Multi-Warehouse & UK VAT / UAE FTA Tax Validator",
+        "ar": "محرك الذكاء الاصطناعي لمطابقة الأصناف والمخزن وكود الضريبة (VAT/FTA)"
+      },
+      {
+        "type": "shield",
+        "en": "BasicResume Odoo JSON-RPC / API 502 Outage Shield",
+        "ar": "درع BasicResume لحماية الطلبات عند صيانة Odoo أو بطء الـ API"
+      },
+      {
+        "type": "ledger",
+        "en": "Store-First CFO Multi-Currency Reconciliation Ledger",
+        "ar": "تسجيل فوري في دفتر المراجعة المالي قبل الترحيل"
+      },
+      {
+        "type": "action",
+        "en": "Odoo sale.order Stock Reserve + Xero Invoice + Slack Alert",
+        "ar": "إنشاء أمر بيع وحجز مخزون في Odoo + فاتورة Xero + تنبيه Slack"
+      }
+    ],
+    "ledger_columns": [
+      "timestamp_utc",
+      "order_id",
+      "source_channel",
+      "customer_company",
+      "currency",
+      "gross_total",
+      "tax_code",
+      "warehouse_id",
+      "odoo_so_ref",
+      "xero_invoice_status",
+      "variance_flag"
+    ],
+    "sample_payload": {
+      "order_id": "SHP-99412",
+      "source_channel": "Shopify_Plus_UK",
+      "customer_company": "Mayfair Home Retail Ltd",
+      "currency": "GBP",
+      "gross_total": 4280.0,
+      "tax_amount": 713.33,
+      "skus": [
+        {
+          "sku": "OD-SKU-410",
+          "qty": 12,
+          "warehouse": "WH_LONDON_01"
+        }
+      ],
+      "country_code": "GB"
+    }
   }
 ];

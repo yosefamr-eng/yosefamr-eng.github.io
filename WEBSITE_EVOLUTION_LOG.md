@@ -29,3 +29,5 @@
 27. **Pass 27 (`feat-28` — `V27.0` مع منبه 1:00 ظهراً):** إصلاح عزل الطباعة `@media print` لعرض نافذة العرض النشطة فقط + بناء ونشر وضع عروض الوكالات بدون علامة مائية (`Agency White-Label Unbranded Client PDF Mode`) باسم الوكالة الشريكة ونسبة ربحها (`+20%..+50% Markup`).
 
 28. **Pass 28 (`feat-30` + System `#38` `ind-20261211-01` — `V28.0` بتاريخ `2026-12-11`):** إضافة السيستم رقم `38` (`MSP Critical P1 Incident SLA Triage & Out-of-Scope Xero Overage Billing Engine` — القطاع رقم `25`) لكتالوج الموقع اللايف + بناء ونشر حاسبة باقات الدعم الشهري والـ SLA بعد الإطلاق (`Post-Launch Managed Retainer & SLA Support Tier Estimator` `$0 / $250 / $500/mo` مع حساب عمولة الـ `20%` الشهرية المستمرة للوكالات وربطها تلقائياً برسالة حجز الـ Pilot ودعم `accent-color` و`@supports not` وفق Modern Web Guidance).
+
+29. **Pass 29 (Sunday System `#39` `ind-20261213-01` — `V29.0` بتاريخ `2026-12-13`):** إضافة السيستم الأسبوعي رقم `39` (`Odoo ERP, Shopify & Xero Bi-Directional Order, Stock Reserve & Multi-Tax Reconciliation Engine` — القطاع رقم `26`) ومزامنة الكاش `?v=29.0` وصورة المعاينة `og-card.png` وملفات `README.md` للمستودعين.

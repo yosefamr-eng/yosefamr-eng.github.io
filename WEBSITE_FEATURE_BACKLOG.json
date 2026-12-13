@@ -1,7 +1,7 @@
 {
   "current_version": "v28.0",
   "loop_active": false,
-  "instruction": "Manual V4 Protocol: Ship 1 new automation system + 1 new website feature daily when Yosef triggers the shift, validate with audit_site.py (0 Errors), and push live to https://yosefamr-eng.github.io!",
+  "instruction": "Manual V5 Revenue-First Protocol: Build 1 new automation system every Sunday (1x/week) and ship 1 conversion-focused website upgrade every Tuesday & Friday (2x/week), validate with audit_site.py (21/21 checks, 0 Errors), push live, and verify in Chrome!",
   "backlog": [
     { "id": "feat-25", "status": "shipped_2026-12-01_v25", "title": "Interactive 15-Second Tech-Stack Matcher" },
     { "id": "feat-26", "status": "shipped_2026-12-01_v25", "title": "Side-by-Side Multi-System Visual Architecture Comparator" },
