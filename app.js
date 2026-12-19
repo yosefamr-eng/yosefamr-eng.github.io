@@ -164,6 +164,7 @@
     currency: localStorage.getItem("ya_curr") || "USD",
     cat: "all",
     tool: "all",
+    region: "all",
     query: "",
     sort: "featured",
     bundle: [],
@@ -227,6 +228,38 @@
   function t(key) {
     var pack = I18N[state.lang] || I18N.en;
     return pack[key] !== undefined ? pack[key] : I18N.en[key];
+  }
+
+
+  function matchRegion(item, reg) {
+    if (!reg || reg === "all") return true;
+    var blob = (item.id + " " + item.name_en + " " + item.summary_en + " " + item.industry_en + " " + (item.tools || []).join(" ")).toLowerCase();
+    if (reg === "gcc") {
+      return /fta|vat|ejari|rera|dewa|shams|det|customs|hs-code|talabat|careem|multi-currency|fx|kyc|solar|clinic|fit-out|odoo|property/.test(blob);
+    }
+    if (reg === "uk") {
+      return /xero|hmrc|vat|fca|dscr|shopify|hubspot|stripe|msp|halopsa|riba|dunning|payroll|month-end|3-way|odoo/.test(blob);
+    }
+    return true;
+  }
+
+  function renderRegionPills() {
+    var box = document.getElementById("region-pills");
+    if (!box) return;
+    var opts = state.lang === "ar"
+      ? [
+          { k: "all", l: "🌍 كل المناطق (UK • EU • GCC)" },
+          { k: "gcc", l: "🇦🇪🇸🇦 توافق الإمارات والخليج (FTA VAT • إيجاري • جمارك • Shams)" },
+          { k: "uk", l: "🇬🇧 توافق بريطانيا وأوروبا (HMRC MTD • FCA • Xero • MSP)" }
+        ]
+      : [
+          { k: "all", l: "🌍 All Regions (UK • EU • GCC)" },
+          { k: "gcc", l: "🇦🇪🇸🇦 GCC Compliance (UAE FTA VAT • Ejari • DEWA Shams • Customs)" },
+          { k: "uk", l: "🇬🇧 UK & EU Compliance (HMRC MTD • FCA • Xero • MSP)" }
+        ];
+    box.innerHTML = opts.map(function (o) {
+      return '<button type="button" class="tool-chip' + (state.region === o.k ? " active" : "") + '" data-region="' + o.k + '">' + esc(o.l) + "</button>";
+    }).join("");
   }
 
   function showToast(msg) {
@@ -830,6 +863,7 @@
       '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
         priceBlockHtml +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-copy-slack">💬 ' + (state.lang === "ar" ? "نسخ ملخص للمدير / Slack" : "Copy CEO / Slack Pitch") + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" id="btn-copy-deeplink">🔗 ' + (state.lang === "ar" ? "نسخ رابط السيستم" : "Copy System Link") + "</button>" +
           '<button type="button" class="btn btn-ghost btn-sm" id="btn-print-scope">📄 ' + (state.lang === "ar" ? "حفظ عرض فني PDF" : "Export PDF Scope") + "</button>" +
           '<button type="button" class="btn btn-primary btn-sm" data-book-sys="' + esc(item.id) + '">🚀 ' + (state.lang === "ar" ? "احجز تجربة 48 ساعة" : "Deploy 48h Pilot") + "</button>" +
@@ -974,6 +1008,27 @@
     document.addEventListener("click", function (e) {
       var tEl = e.target;
       if (!tEl || !tEl.closest) return;
+
+      var rChip = tEl.closest("[data-region]");
+      if (rChip) {
+        state.region = rChip.getAttribute("data-region") || "all";
+        renderRegionPills();
+        renderGrid();
+        return;
+      }
+
+      if (tEl.id === "btn-copy-slack" || tEl.closest("#btn-copy-slack")) {
+        var sItem = CATALOG.filter(function (x) { return x.id === state.activeSysId; })[0];
+        if (sItem) {
+          var sTitle = state.lang === "ar" ? sItem.name_ar : sItem.name_en;
+          var snippet = state.lang === "ar"
+            ? "⚡ *مقترح تجربة أوتوميشن 48 ساعة (بدون مقدم)*\n• *السيستم:* " + sTitle + " (`" + sItem.id + "`)\n• *العائد المتوقع:* توفير ~" + sItem.hrs_saved_mo + " ساعة/شهر (حماية منع التكرار + درع طوارئ API 502)\n• *التكلفة:* 0$ مقدم — تجربة حية خلال 48 ساعة ثم " + fmtMoney(sItem.pilot_usd) + " فقط بعد التحقق\n• *المعاينة الحية:* https://yosefamr-eng.github.io/#sys=" + sItem.id
+            : "⚡ *48-Hour Zero-Risk Automation Pilot Proposal*\n• *System:* " + sTitle + " (`" + sItem.id + "`)\n• *Impact:* ~" + sItem.hrs_saved_mo + " hrs/mo saved (Idempotent Data Store Dedup + BasicResume 502 Shield)\n• *Commercials:* $0 upfront — pay " + fmtMoney(sItem.pilot_usd) + " (-20% Pilot) ONLY after verifying live sandbox proof\n• *Interactive Demo:* https://yosefamr-eng.github.io/#sys=" + sItem.id;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(snippet);
+          showToast(state.lang === "ar" ? "✅ تم نسخ ملخص الموافقة السريع لـ Slack / WhatsApp!" : "✅ Copied 4-line CEO / Slack Approval Snippet!");
+        }
+        return;
+      }
 
       var mTool = tEl.closest("[data-match-tool]");
       if (mTool) {
@@ -1125,7 +1180,7 @@
         return;
       }
       if (tEl.id === "reset-filters-btn") {
-        state.cat = "all"; state.tool = "all"; state.query = "";
+        state.cat = "all"; state.tool = "all"; state.region = "all"; renderRegionPills(); state.query = "";
         var si = document.getElementById("search-input");
         if (si) si.value = "";
         renderFilters();

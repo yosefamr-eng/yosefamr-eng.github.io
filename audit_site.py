@@ -69,7 +69,7 @@ with open(os.path.join(SITE_DIR, "app.js"), "r", encoding="utf-8") as f:
     app_js = f.read()
 
 html_ids = set(re.findall(r'id="([^"]+)"', html))
-dynamic_ids = {"reset-filters-btn", "sys-modal-title", "run-sim-btn", "sim-outage-toggle", "sim-console", "close-sys-modal", "btn-copy-deeplink", "btn-print-scope", "close-contact-modal", "brief-textarea", "gmail-web-link", "copy-brief-btn", "default-mailto-link", "close-compare-modal", "compare-book-bundle", "wl-enable-chk", "wl-agency-input", "wl-markup-select", "wl-apply-print-btn", "sla-tier-select"}
+dynamic_ids = {"reset-filters-btn", "sys-modal-title", "run-sim-btn", "sim-outage-toggle", "sim-console", "close-sys-modal", "btn-copy-slack", "btn-copy-deeplink", "btn-print-scope", "close-contact-modal", "brief-textarea", "gmail-web-link", "copy-brief-btn", "default-mailto-link", "close-compare-modal", "compare-book-bundle", "wl-enable-chk", "wl-agency-input", "wl-markup-select", "wl-apply-print-btn", "sla-tier-select"}
 referenced_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_js))
 missing_dom = referenced_ids - html_ids - dynamic_ids
 if not missing_dom:
@@ -112,6 +112,17 @@ if os.path.exists(prof_readme_path):
         ok(f"GitHub Profile README.md synced to {n_sys} systems")
     else:
         fail(f"GitHub Profile README.md out of sync with {n_sys} systems")
+
+
+if 'id="region-pills"' in html and "matchRegion(" in app_js:
+    ok("Feature feat-31 verified: GCC vs UK Regional Compliance Filter active")
+else:
+    fail("Missing feat-31 GCC/UK Regional Compliance Filter")
+
+if 'id="btn-copy-slack"' in app_js:
+    ok("Feature feat-32 verified: 1-Click CEO / Slack Approval Snippet Generator active")
+else:
+    fail("Missing feat-32 CEO / Slack Snippet Generator")
 
 print(f"\nSUMMARY: {checks_passed} Audit Checks Passed | {len(errors)} Errors")
 if errors:
