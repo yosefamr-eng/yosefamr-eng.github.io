@@ -3103,5 +3103,97 @@ window.SYSTEMS_CATALOG = [
       ],
       "country_code": "GB"
     }
+  },
+  {
+    "id": "ind-20261220-01",
+    "featured": true,
+    "name_en": "HubSpot Closed-Won Quote-to-Cash, Xero Multi-Currency Retainer Invoicing & Client Onboarding Engine",
+    "name_ar": "سيستم ربط HubSpot مع Xero و Stripe: أتمتة إغلاق الصفقات (Quote-to-Cash) وفوترة العقود وتجهيز غرفة العميل تلقائياً",
+    "industry_en": "B2B RevOps, Consulting & HubSpot Quote-to-Cash",
+    "industry_ar": "عمليات الإيرادات (RevOps) وشركاء HubSpot والوكالات الاستشارية",
+    "cat_key": "revops",
+    "cat_en": "Sales, CRM & Agencies",
+    "cat_ar": "المبيعات والـ CRM والوكالات",
+    "platform": "Make.com",
+    "tools": [
+      "Make.com",
+      "HubSpot",
+      "Xero",
+      "Stripe",
+      "OpenAI",
+      "Data Store",
+      "Google Sheets",
+      "Slack"
+    ],
+    "price_usd": 1750,
+    "pilot_usd": 1400,
+    "agency_comm_usd": 350,
+    "hrs_saved_mo": 48,
+    "summary_en": "Audits signed MSA/PO & UK VAT / UAE FTA tax IDs the moment a HubSpot deal hits Closed-Won, blocks duplicate or unverified billing, issues multi-currency Xero deposit/retainer invoices + Stripe Payment Links, and launches client onboarding.",
+    "summary_ar": "يربط صفقات HubSpot المغلقة (Closed-Won) مباشرةً مع Xero و Stripe: يتحقق من العقد الموقع والرقم الضريبي (UK VAT / UAE FTA 5%) قبل إصدار الفاتورة، يمنع تكرار الفواتير عبر Data Store، ويجهز رابط الدفع وغرفة استلام العميل لحظياً.",
+    "nodes": [
+      {
+        "type": "trigger",
+        "en": "HubSpot Deal Stage Closed-Won Webhook",
+        "ar": "استقبال إغلاق الصفقة لحظياً من HubSpot (Closed-Won)"
+      },
+      {
+        "type": "dedup",
+        "en": "Idempotent Data Store Deal-Stage Lock (deal_id + stage)",
+        "ar": "قفل Data Store لمنع إصدار فاتورتين عند تكرار إشعار الصفقة"
+      },
+      {
+        "type": "ai",
+        "en": "AI Signed-MSA, PO & UK VAT / UAE FTA Tax Mapper",
+        "ar": "مراجعة العقد الموقع وتحديد كود الضريبة والعملة بالـ AI"
+      },
+      {
+        "type": "shield",
+        "en": "BasicResume API 502 Outage Shield",
+        "ar": "درع BasicResume لحماية بيانات الصفقة عند بطء الـ APIs"
+      },
+      {
+        "type": "ledger",
+        "en": "Store-First CFO Quote-to-Cash Audit Ledger",
+        "ar": "توثيق فوري في سجل مراجعة العقود والإيرادات للمدير المالي"
+      },
+      {
+        "type": "router",
+        "en": "Compliance Router (Approved Xero/Stripe Billing vs Finance Hold)",
+        "ar": "موزّع المسارات (فوترة فورية مكتملة أو تعليق لاستكمال العقد)"
+      },
+      {
+        "type": "action",
+        "en": "Xero Multi-Currency Invoice + Stripe Link + #revops-closed-won Kickoff",
+        "ar": "إصدار فاتورة Xero + رابط دفع Stripe + تفعيل فريق التنفيذ على Slack"
+      }
+    ],
+    "ledger_columns": [
+      "timestamp_utc",
+      "hubspot_deal_id",
+      "client_company",
+      "billing_model",
+      "currency",
+      "deal_amount",
+      "xero_tax_code",
+      "upfront_invoice_amount",
+      "compliance_gate",
+      "account_exec_email"
+    ],
+    "sample_payload": {
+      "hubspot_deal_id": "HS-DEAL-88410",
+      "deal_stage": "closedwon",
+      "client_company": "Kensington B2B Growth Ltd",
+      "billing_contact_email": "ap@kensingtongrowth.co.uk",
+      "account_exec_email": "oliver.ae@partneragency.co.uk",
+      "country_code": "GB",
+      "tax_id": "GB394817260",
+      "currency": "GBP",
+      "billing_model": "Setup_Plus_Monthly_Retainer",
+      "deal_amount": 6800.0,
+      "upfront_setup_fee": 3800.0,
+      "monthly_retainer_fee": 3000.0,
+      "signed_msa_attached": true
+    }
   }
 ];

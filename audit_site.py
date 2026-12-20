@@ -44,10 +44,10 @@ else:
 
 json_part = raw_js.split("window.SYSTEMS_CATALOG =", 1)[1].strip().rstrip(";").strip()
 catalog = json.loads(json_part)
-if len(catalog) == 39:
-    ok("Catalog completeness verified: all 39 automation systems present")
+if len(catalog) == 40:
+    ok("Catalog completeness verified: all 40 automation systems present")
 else:
-    fail(f"Expected 39 systems, found {len(catalog)}")
+    fail(f"Expected 40 systems, found {len(catalog)}")
 
 bad_fields = []
 for s in catalog:
@@ -58,7 +58,7 @@ for s in catalog:
         bad_fields.append((s["id"], "pilot_usd_not_discounted"))
 
 if not bad_fields:
-    ok("Bilingual AR/EN metadata, 20% pilot math, nodes & sample payloads verified across all 39 systems")
+    ok("Bilingual AR/EN metadata, 20% pilot math, nodes & sample payloads verified across all 40 systems")
 else:
     fail(f"Broken system fields: {bad_fields[:5]}")
 
