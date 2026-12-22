@@ -177,6 +177,7 @@
     wlMarkupPct: 30,
     slaTier: "none",
     simOutage: false,
+    customPayloads: {},
     activeContactSubj: "",
     simTimer: null
   };
@@ -757,6 +758,7 @@
         "</div>" + arrow;
       }).join("");
 
+      var initialPayloadStr = state.customPayloads[item.id] || JSON.stringify(item.sample_payload || {}, null, 2);
       innerPane =
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px;" class="no-print">' +
           '<label style="font-size:0.82rem;color:var(--amber);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' +
@@ -765,9 +767,19 @@
           "</label>" +
           '<button type="button" class="btn btn-emerald btn-sm" id="run-sim-btn">▶ ' + (state.lang === "ar" ? "تشغيل محاكاة حية الآن" : "Run Live Payload Simulation") + "</button>" +
         "</div>" +
+        '<div class="glass-panel no-print" style="padding:10px 12px;margin-bottom:12px;border:1px solid var(--border);">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">' +
+            '<strong style="font-size:0.8rem;color:var(--text-soft);">🧪 ' + (state.lang === "ar" ? "محرر بيانات الـ Webhook الحي (عدّل قيم شركتك وجرّب المحاكاة):" : "Editable Live Webhook JSON Payload (Modify values & run):") + "</strong>" +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+              '<span id="sim-json-status" class="mono" style="font-size:0.75rem;color:var(--emerald);">' + (state.lang === "ar" ? "✓ صيغة JSON سليمة" : "✓ Valid JSON") + "</span>" +
+              '<button type="button" class="btn btn-ghost btn-sm" id="sim-reset-payload-btn" style="padding:3px 9px;font-size:0.75rem;">↺ ' + (state.lang === "ar" ? "استعادة العينة" : "Reset Sample") + "</button>" +
+            "</div>" +
+          "</div>" +
+          '<textarea id="sim-payload-editor" class="input-field mono" spellcheck="false" style="width:100%;min-height:92px;font-size:0.78rem;line-height:1.45;resize:vertical;">' + esc(initialPayloadStr) + "</textarea>" +
+        "</div>" +
         '<div class="node-canvas">' + nodesHtml + "</div>" +
         '<div class="sim-console" id="sim-console">' +
-          '<div class="sim-line"><span class="sim-ts">[READY]</span> Blueprint <strong>' + esc(item.id) + '</strong> loaded (' + nodes.length + ' validated stages). Toggle "Simulate API 502 Outage" above to test fault recovery!</div>' +
+          '<div class="sim-line"><span class="sim-ts">[READY]</span> Blueprint <strong>' + esc(item.id) + '</strong> loaded (' + nodes.length + ' validated stages). Edit the JSON payload or toggle "Simulate API 502 Outage" above and click Run!</div>' +
         "</div>";
     } else if (state.activeModalTab === "ledger") {
       var colsHtml = (item.ledger_columns || []).map(function (c) {
@@ -886,18 +898,50 @@
     var con = document.getElementById("sim-console");
     if (!con) return;
 
+    var parsedPayload = item.sample_payload || {};
+    var edEl = document.getElementById("sim-payload-editor");
+    var stEl = document.getElementById("sim-json-status");
+    if (edEl && edEl.value && edEl.value.trim()) {
+      try {
+        parsedPayload = JSON.parse(edEl.value);
+        state.customPayloads[item.id] = edEl.value;
+        if (stEl) {
+          stEl.style.color = "var(--emerald)";
+          stEl.textContent = state.lang === "ar" ? "✓ صيغة JSON سليمة" : "✓ Valid JSON";
+        }
+      } catch (err) {
+        if (stEl) {
+          stEl.style.color = "var(--amber)";
+          stEl.textContent = state.lang === "ar" ? "⚠️ خطأ في صيغة JSON" : "⚠️ Invalid JSON";
+        }
+        con.innerHTML = '<div class="sim-line sim-warn-txt"><span class="sim-ts">[400 BAD_JSON]</span> ⚠️ ' +
+          esc(state.lang === "ar" ? "خطأ في صيغة الـ JSON المعدلة — صحح الأقواس/الفواصل أو اضغط استعادة العينة: " : "Malformed JSON in payload editor — fix syntax or click Reset Sample: ") +
+          esc(err.message) + "</div>";
+        return;
+      }
+    }
+
+    var previewSource = (parsedPayload && typeof parsedPayload.payload === "object" && parsedPayload.payload) ? parsedPayload.payload : parsedPayload;
+    var previewPairs = Object.keys(previewSource || {}).slice(0, 3).map(function (k) {
+      var v = previewSource[k];
+      var vs = typeof v === "object" ? JSON.stringify(v) : String(v);
+      return k + "=" + (vs.length > 32 ? vs.slice(0, 32) + "…" : vs);
+    }).join(" • ");
+
     var nodes = item.nodes || [];
     nodes.forEach(function (_, idx) {
       var el = document.getElementById("sim-node-" + idx);
       if (el) { el.classList.remove("sim-active"); el.classList.remove("sim-warn"); }
     });
 
-    con.innerHTML = '<div class="sim-line"><span class="sim-ts">[00:00.012]</span> Incoming webhook payload received for <strong>' + esc(item.id) + "</strong>...</div>";
+    con.innerHTML = '<div class="sim-line"><span class="sim-ts">[00:00.012]</span> Incoming webhook payload received for <strong>' + esc(item.id) + "</strong>" +
+      (previewPairs ? ' <span class="mono" style="color:#818cf8;">[' + esc(previewPairs) + "]</span>" : "") + "...</div>";
     var step = 0;
     state.simTimer = setInterval(function () {
       if (step >= nodes.length) {
         clearInterval(state.simTimer);
-        con.innerHTML += '<div class="sim-line sim-ok"><span class="sim-ts">[00:01.420]</span> ✅ HTTP 200 OK — Execution completed cleanly. Zero duplicates, audit row committed!</div>';
+        con.innerHTML += '<div class="sim-line sim-ok"><span class="sim-ts">[00:01.420]</span> ✅ HTTP 200 OK — Execution completed cleanly' +
+          (previewPairs ? " for (" + esc(previewPairs) + ")" : "") + ". Zero duplicates, audit row committed!</div>";
         con.scrollTop = con.scrollHeight;
         return;
       }
@@ -1191,6 +1235,18 @@
         window.print();
         return;
       }
+      if (tEl.id === "sim-reset-payload-btn" && state.activeSysId) {
+        delete state.customPayloads[state.activeSysId];
+        var sysObj = CATALOG.filter(function (x) { return x.id === state.activeSysId; })[0];
+        var edReset = document.getElementById("sim-payload-editor");
+        var stReset = document.getElementById("sim-json-status");
+        if (edReset && sysObj) edReset.value = JSON.stringify(sysObj.sample_payload || {}, null, 2);
+        if (stReset) {
+          stReset.style.color = "var(--emerald)";
+          stReset.textContent = state.lang === "ar" ? "✓ صيغة JSON سليمة" : "✓ Valid JSON";
+        }
+        return;
+      }
       if (tEl.id === "wl-enable-chk") {
         var agIn = document.getElementById("wl-agency-input");
         var mkSel = document.getElementById("wl-markup-select");
@@ -1234,6 +1290,26 @@
       if (target && target.id === "sla-tier-select") {
         state.slaTier = target.value || "none";
         if (state.activeSysId) renderSysModal(state.activeSysId);
+      }
+    });
+
+    document.addEventListener("input", function (e) {
+      var target = e.target;
+      if (target && target.id === "sim-payload-editor") {
+        var st = document.getElementById("sim-json-status");
+        try {
+          JSON.parse(target.value);
+          if (state.activeSysId) state.customPayloads[state.activeSysId] = target.value;
+          if (st) {
+            st.style.color = "var(--emerald)";
+            st.textContent = state.lang === "ar" ? "✓ صيغة JSON سليمة" : "✓ Valid JSON";
+          }
+        } catch (_) {
+          if (st) {
+            st.style.color = "var(--amber)";
+            st.textContent = state.lang === "ar" ? "⚠️ خطأ في صيغة JSON" : "⚠️ Invalid JSON";
+          }
+        }
       }
     });
 

@@ -69,7 +69,7 @@ with open(os.path.join(SITE_DIR, "app.js"), "r", encoding="utf-8") as f:
     app_js = f.read()
 
 html_ids = set(re.findall(r'id="([^"]+)"', html))
-dynamic_ids = {"reset-filters-btn", "sys-modal-title", "run-sim-btn", "sim-outage-toggle", "sim-console", "close-sys-modal", "btn-copy-slack", "btn-copy-deeplink", "btn-print-scope", "close-contact-modal", "brief-textarea", "gmail-web-link", "copy-brief-btn", "default-mailto-link", "close-compare-modal", "compare-book-bundle", "wl-enable-chk", "wl-agency-input", "wl-markup-select", "wl-apply-print-btn", "sla-tier-select"}
+dynamic_ids = {"reset-filters-btn", "sys-modal-title", "run-sim-btn", "sim-outage-toggle", "sim-payload-editor", "sim-reset-payload-btn", "sim-json-status", "sim-console", "close-sys-modal", "btn-copy-slack", "btn-copy-deeplink", "btn-print-scope", "close-contact-modal", "brief-textarea", "gmail-web-link", "copy-brief-btn", "default-mailto-link", "close-compare-modal", "compare-book-bundle", "wl-enable-chk", "wl-agency-input", "wl-markup-select", "wl-apply-print-btn", "sla-tier-select"}
 referenced_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_js))
 missing_dom = referenced_ids - html_ids - dynamic_ids
 if not missing_dom:
@@ -123,6 +123,11 @@ if 'id="btn-copy-slack"' in app_js:
     ok("Feature feat-32 verified: 1-Click CEO / Slack Approval Snippet Generator active")
 else:
     fail("Missing feat-32 CEO / Slack Snippet Generator")
+
+if 'id="sim-payload-editor"' in app_js and 'id="sim-reset-payload-btn"' in app_js:
+    ok("Feature feat-33 verified: Editable Live JSON Payload Editor inside Simulator active")
+else:
+    fail("Missing feat-33 Editable Live JSON Payload Editor")
 
 print(f"\nSUMMARY: {checks_passed} Audit Checks Passed | {len(errors)} Errors")
 if errors:

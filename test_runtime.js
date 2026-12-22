@@ -83,9 +83,14 @@ for (const curr of ["AED", "GBP", "SAR", "USD"]) {
 
 elements["sim-outage-toggle"] = makeEl("sim-outage-toggle");
 elements["sim-outage-toggle"].checked = true;
+elements["sim-payload-editor"] = makeEl("sim-payload-editor");
+elements["sim-payload-editor"].value = JSON.stringify({ bl_awb_number: "CTO_LIVE_PAYLOAD_OK", port_of_discharge: "Jebel Ali", hs_code: "8471.30.00" });
+elements["sim-json-status"] = makeEl("sim-json-status");
 docListeners.click.forEach(fn => fn({ target: { id: "run-sim-btn", closest: () => null } }));
 for (let i = 0; i < 9; i++) if (sandbox._lastIntervalFn) sandbox._lastIntervalFn();
-if (!elements["sim-console"].innerHTML.includes("HTTP 200 OK")) throw new Error("502 Simulator test failed!");
+if (!elements["sim-console"].innerHTML.includes("HTTP 200 OK") || !elements["sim-console"].innerHTML.includes("CTO_LIVE_PAYLOAD_OK")) {
+  throw new Error("502 Simulator or Live Editable JSON Payload test failed!");
+}
 
 elements["wl-agency-input"] = makeEl("wl-agency-input");
 elements["wl-agency-input"].value = "Charle Agency";
